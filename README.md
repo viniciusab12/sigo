@@ -4,7 +4,7 @@
 
 Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos e propõe uma organização do tempo. Nenhuma mudança automática é feita sem aprovação do usuário.
 
-**Situação:** em desenvolvimento. O banco está aplicado e testado em um projeto de desenvolvimento no Supabase. A API tem a base e a rota de perfil. O app ainda não existe.
+**Situação:** em desenvolvimento. O banco está aplicado e testado em um projeto de desenvolvimento no Supabase. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
 
 ## Tecnologias previstas
 
@@ -29,6 +29,7 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 - [Revisão da etapa 1](docs/revisao-etapa-1.md)
 - [Scripts do banco](supabase/README.md)
 - [API](api/README.md)
+- [App](mobile/README.md)
 - [Etapa 3, em andamento](docs/etapa-3.md)
 - [Dependências entre tarefas](docs/dependencias.md)
 - [Revisão da etapa 2](docs/revisao-etapa-2.md)

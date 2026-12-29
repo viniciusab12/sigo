@@ -5,7 +5,7 @@
 - Estado: validado em 29/12/2026
 - Caminho no repositório: `docs/repositorio.md`
 
-Repositório previsto: `github.com/viniciusab12/sigo`, público. Nada foi criado ainda.
+Repositório: https://github.com/viniciusab12/sigo. Pastas de módulos que ainda não existem aparecem aqui como plano.
 
 ## 1. Estrutura
 

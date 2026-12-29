@@ -1,0 +1,148 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SIGO",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "description": "Diz só que a API está no ar. Não consulta o banco.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/profile": {
+      "get": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Read Profile",
+        "description": "Perfil de quem está conectado.",
+        "operationId": "read_profile_v1_profile_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProfileOut": {
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "sleep_start": {
+            "type": "string",
+            "format": "time",
+            "title": "Sleep Start"
+          },
+          "sleep_end": {
+            "type": "string",
+            "format": "time",
+            "title": "Sleep End"
+          },
+          "daily_limit_minutes": {
+            "type": "integer",
+            "title": "Daily Limit Minutes"
+          },
+          "gap_minutes": {
+            "type": "integer",
+            "title": "Gap Minutes"
+          },
+          "block_min_minutes": {
+            "type": "integer",
+            "title": "Block Min Minutes"
+          },
+          "block_max_minutes": {
+            "type": "integer",
+            "title": "Block Max Minutes"
+          },
+          "guaranteed_block": {
+            "type": "boolean",
+            "title": "Guaranteed Block"
+          },
+          "weight_urgency": {
+            "type": "integer",
+            "title": "Weight Urgency"
+          },
+          "weight_importance": {
+            "type": "integer",
+            "title": "Weight Importance"
+          },
+          "weight_goal": {
+            "type": "integer",
+            "title": "Weight Goal"
+          },
+          "weight_effort": {
+            "type": "integer",
+            "title": "Weight Effort"
+          },
+          "weight_delay": {
+            "type": "integer",
+            "title": "Weight Delay"
+          }
+        },
+        "type": "object",
+        "required": [
+          "timezone",
+          "sleep_start",
+          "sleep_end",
+          "daily_limit_minutes",
+          "gap_minutes",
+          "block_min_minutes",
+          "block_max_minutes",
+          "guaranteed_block",
+          "weight_urgency",
+          "weight_importance",
+          "weight_goal",
+          "weight_effort",
+          "weight_delay"
+        ],
+        "title": "ProfileOut",
+        "description": "O que o app recebe. O identificador do usuário fica de fora: o app já o tem no token."
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

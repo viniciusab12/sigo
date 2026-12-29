@@ -28,7 +28,6 @@ Agenda, tarefas, universidade, motor e qualquer dado pessoal real. Os dados reai
 | Pendência | Bloqueia |
 |---|---|
 | Onde ficam os dados reais, já que os dois projetos gratuitos estão em uso | Publicação, na 3.6 |
-| Versão do SDK mostrada pelo Expo Go no iPhone | Criação do app, na 3.4 |
 
 ## Andamento
 
@@ -47,7 +46,7 @@ Feito em 29/12/2026, no projeto de desenvolvimento:
 - testes de isolamento e de falsificação aprovados, sem deixar dados;
 - leitura de `pos` pela API automática, sem login, recusada com o erro PGRST106: só `public` e `graphql_public` estão expostos.
 
-A mesma tentativa com login fica para a 3.4, quando existir uma conta.
+A mesma tentativa com login fica para a 3.6.
 
 Não executados no Supabase: `estrutura.sql` e `conexao.py`, que rodam só em bancos temporários.
 
@@ -70,4 +69,28 @@ No computador do autor, em 29/12/2026, com Windows e Python 3.15.2:
 - `/health` respondeu e `/v1/profile`, sem login, devolveu `invalid_token`;
 - o projeto publica uma chave ES256, o formato que a API espera.
 
-Ainda não testado: um token emitido pelo Supabase. Depende de uma conta e fica para a 3.4.
+O token emitido pelo Supabase foi conferido na 3.4.
+
+### 3.4 Base do app: concluída
+
+App em Expo SDK 58, a versão aceita pelo Expo Go do autor.
+
+- cadastro, login e saída, com mensagens que não revelam se um e-mail tem conta;
+- tela Hoje com o dia no fuso do perfil e as preferências vindas da API;
+- espera, falha com opção de repetir e aviso de servidor iniciando depois de 5 segundos;
+- renovação do token e uma repetição quando a API responde 401;
+- sessão guardada na área protegida do iPhone ou no armazenamento do navegador, e apagada ao sair;
+- tema claro ou escuro conforme o aparelho;
+- tipos do app gerados a partir da descrição da API.
+
+São 25 testes do app. O caminho completo também foi percorrido em um navegador, com a API verdadeira, um banco temporário e um serviço de login imitado. Esse percurso encontrou um erro que os testes não viam: no navegador, o app não descobria o endereço da API. Foi corrigido.
+
+Validado pelo autor em 29/12/2026, no navegador do computador e no Expo Go do iPhone: conta criada no Supabase, e-mail confirmado, login e tela Hoje com o perfil vindo do banco. Com isso, o token emitido pelo Supabase também foi aceito pela API.
+
+Observações:
+- O Expo Go no iPhone exige a mesma conta gratuita da Expo no computador e no celular.
+- O link de confirmação aberto no celular confirma a conta, mas não abre o app, porque aponta para o computador. Isso muda com a publicação.
+
+Ainda não testado: ler `pos` pela API automática com login. Fica para a 3.6.
+
+Fora desta tarefa: recuperação de senha e cópia dos dados para consulta sem internet.

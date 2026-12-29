@@ -10,7 +10,7 @@ Este arquivo permite continuar o projeto em outra conversa. Atualize ao fim de c
 
 Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e propõe horários, sempre com aprovação do usuário. O MVP tem Agenda, Tarefas, Universidade, motor de planejamento e tela Hoje.
 
-**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está aplicado e testado no Supabase, no projeto de desenvolvimento. A API tem a base e a rota de perfil. O app ainda não existe.
+**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está aplicado e testado no Supabase, no projeto de desenvolvimento. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
 
 **Repositório:** https://github.com/viniciusab12/sigo
 
@@ -63,21 +63,25 @@ Relatório: `etapas/etapa-2.pdf`.
 |---|---|
 | 3.1 Ferramentas e repositório | Concluída |
 | 3.2 Banco no Supabase | Concluída |
-| 3.3 Base da API | Concluída; o token emitido pelo Supabase será testado na 3.4 |
-| 3.4 a 3.8 | Planejadas |
+| 3.3 Base da API | Concluída |
+| 3.4 Base do app | Concluída; validada no navegador e no iPhone |
+| 3.5 a 3.8 | Planejadas |
 
 Projeto de desenvolvimento no Supabase: organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Tarefa 3.4 de `etapa-3.md`: login e tela Hoje com o perfil. Antes, saber a versão do SDK mostrada pelo Expo Go no iPhone.
+Tarefa 3.5 de `etapa-3.md`: verificações automáticas no GitHub Actions.
 
 ## Pendências
 
 | Pendência | Necessária em |
 |---|---|
 | Horas disponíveis por semana | Antes da etapa 4, para decidir sobre TAR-4, UNI-5 e aprovação item por item |
-| Versão do SDK mostrada pelo Expo Go no iPhone | Tarefa 3.4 |
+| Recuperação de senha (CON-2) | Antes do uso real |
+| Tentar ler `pos` pela API automática com login | Tarefa 3.6 |
+| Trocar o Site URL do Supabase, hoje `localhost:8081`, pelo endereço publicado | Tarefa 3.6 |
+| Cópia dos dados no aparelho para consulta sem internet (GER-2) | Etapa 4 |
 | Onde ficam os dados reais sem um terceiro projeto gratuito (decisão 022) | Tarefa 3.6 |
 | Provedor da API (Render é a proposta) | Etapa 3 |
 | Base de cálculo dos 75% de frequência | Etapa 5 |
