@@ -65,13 +65,14 @@ Relatório: `etapas/etapa-2.pdf`.
 | 3.2 Banco no Supabase | Concluída |
 | 3.3 Base da API | Concluída |
 | 3.4 Base do app | Concluída; validada no navegador e no iPhone |
-| 3.5 a 3.8 | Planejadas |
+| 3.5 Verificações automáticas | Escritas e testadas fora do GitHub; falta a primeira execução nele |
+| 3.6 a 3.8 | Planejadas |
 
 Projeto de desenvolvimento no Supabase: organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Tarefa 3.5 de `etapa-3.md`: verificações automáticas no GitHub Actions.
+Validar a 3.5: abrir o primeiro pull request, ver um erro proposital ser barrado e proteger a `main`. Depois, a 3.6, a publicação.
 
 ## Pendências
 
@@ -91,6 +92,7 @@ Tarefa 3.5 de `etapa-3.md`: verificações automáticas no GitHub Actions.
 ## Regras de trabalho
 
 - Uma tarefa por vez, com validação do autor antes de seguir.
+- Cada mudança entra por pull request, com as verificações aprovadas (`verificacoes.md`).
 - Explicar o conceito e o motivo das decisões importantes.
 - Entregar arquivos completos, com caminho, comandos e forma de testar.
 - Diferenciar planejado, em desenvolvimento, implementado, testado e validado.

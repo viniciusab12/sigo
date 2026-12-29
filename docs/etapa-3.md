@@ -94,3 +94,9 @@ Observações:
 Ainda não testado: ler `pos` pela API automática com login. Fica para a 3.6.
 
 Fora desta tarefa: recuperação de senha e cópia dos dados para consulta sem internet.
+
+### 3.5 Verificações automáticas: em andamento
+
+O desenho está em `docs/verificacoes.md`. Todos os passos foram executados em uma cópia limpa do repositório, fora do GitHub, e passaram: testes do banco, 50 testes da API e 25 do app. A busca por segredos encontrou cinco segredos falsos plantados, mesmo depois de apagados.
+
+Falta: primeira execução no GitHub, erro proposital barrado e proteção da `main`.

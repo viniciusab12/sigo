@@ -1,0 +1,38 @@
+# Regras da busca por segredos: as do gitleaks e mais as deste projeto.
+[extend]
+useDefault = true
+
+# A chave publicável do Supabase fica dentro do app e pode ser vista por qualquer pessoa.
+[[allowlists]]
+description = "Chave publicável do Supabase"
+regexes = ['''sb_publishable_[A-Za-z0-9_-]+''']
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Chave administrativa do Supabase"
+regex = '''sb_secret_[A-Za-z0-9_-]{10,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "supabase-access-token"
+description = "Token de acesso à conta do Supabase"
+regex = '''sbp_[a-f0-9]{40}'''
+keywords = ["sbp_"]
+
+[[rules]]
+id = "sigo-context-key"
+description = "Chave que assina o usuário informado ao banco"
+regex = '''(?i)context_key["']?\s*[=:]\s*["']?[a-f0-9]{64}'''
+keywords = ["context_key"]
+
+[[rules]]
+id = "sigo-db-password"
+description = "Senha do banco em um arquivo de configuração"
+regex = '''DB_PASSWORD=[A-Za-z0-9_-]{16,}'''
+keywords = ["db_password"]
+
+[[rules]]
+id = "postgres-url-password"
+description = "Endereço do banco com senha"
+regex = '''postgres(?:ql)?://[^\s:@/]+:[^\s@/\[]{8,}@[^\s]*supabase\.(?:co|com)'''
+keywords = ["postgres"]
