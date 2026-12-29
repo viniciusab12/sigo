@@ -4,6 +4,8 @@
 
 Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos e propõe uma organização do tempo. Nenhuma mudança automática é feita sem aprovação do usuário.
 
+[![Verificações](https://github.com/viniciusab12/sigo/actions/workflows/verificacoes.yml/badge.svg)](https://github.com/viniciusab12/sigo/actions/workflows/verificacoes.yml)
+
 **Situação:** em desenvolvimento. O banco está aplicado e testado em um projeto de desenvolvimento no Supabase. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
 
 ## Tecnologias previstas
@@ -34,6 +36,7 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 - [Dependências entre tarefas](docs/dependencias.md)
 - [Revisão da etapa 2](docs/revisao-etapa-2.md)
 - [Decisões](docs/decisoes/README.md)
+- [Verificações automáticas](docs/verificacoes.md)
 - [Repositório e padrões](docs/repositorio.md)
 - [Riscos](docs/riscos.md)
 - [Relatório da etapa 1 em PDF](docs/etapas/etapa-1.pdf)

@@ -106,7 +106,7 @@ Uma funcionalidade só está **pronta** quando está validada, integrada à `mai
 
 ## 7. Verificações automáticas
 
-Executadas a cada pull request:
+Executadas a cada pull request, como descrito em `docs/verificacoes.md`:
 
 1. Formatação e erros comuns: Ruff no Python; ESLint e TypeScript no app.
 2. Testes da API com banco criado para a execução.
