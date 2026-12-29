@@ -6,7 +6,9 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 
 [![Verificações](https://github.com/viniciusab12/sigo/actions/workflows/verificacoes.yml/badge.svg)](https://github.com/viniciusab12/sigo/actions/workflows/verificacoes.yml)
 
-**Situação:** em desenvolvimento. O banco está aplicado e testado em um projeto de desenvolvimento no Supabase. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
+**App:** https://sigo-viniciusab12.expo.app
+
+**Situação:** em desenvolvimento. O banco, a API e o app estão publicados em planos gratuitos. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
 
 ## Tecnologias previstas
 
@@ -32,7 +34,7 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 - [Scripts do banco](supabase/README.md)
 - [API](api/README.md)
 - [App](mobile/README.md)
-- [Etapa 3, em andamento](docs/etapa-3.md)
+- [Etapa 3](docs/etapa-3.md)
 - [Dependências entre tarefas](docs/dependencias.md)
 - [Revisão da etapa 2](docs/revisao-etapa-2.md)
 - [Decisões](docs/decisoes/README.md)
@@ -42,3 +44,4 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 - [Riscos](docs/riscos.md)
 - [Relatório da etapa 1 em PDF](docs/etapas/etapa-1.pdf)
 - [Relatório da etapa 2 em PDF](docs/etapas/etapa-2.pdf)
+- [Relatório da etapa 3 em PDF](docs/etapas/etapa-3.pdf)

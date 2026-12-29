@@ -7,6 +7,9 @@ O que faz:
 4. executa os testes de isolamento e de falsificação, que são desfeitos no final.
 
 Nenhum segredo é mostrado na tela. Só a senha do banco é pedida, e ela não é guardada.
+
+Se o banco já tiver contas, o script se recusa a rodar. Com --com-contas ele troca a senha e a chave
+e pula os testes do item 4. Serve depois de restaurar uma cópia ou se um segredo vazar.
 Antes de executar: supabase link, supabase db push e o certificado em supabase/prod-ca-2021.crt.
 """
 import getpass
@@ -145,13 +148,17 @@ def main():
         sys.exit(f"Não foi possível entrar no banco. Nada foi alterado.\n{erro}")
     with admin:
         contas = admin.execute("select count(*) from auth.users").fetchone()[0]
-        if contas:
-            sys.exit(f"Recusado: o banco já tem {contas} conta(s). Este script é só para um banco vazio de desenvolvimento.")
+        if contas and "--com-contas" not in sys.argv:
+            sys.exit(f"Recusado: o banco já tem {contas} conta(s). Para trocar os segredos assim mesmo, use --com-contas.")
         senha, chave = grava_segredos(admin, base, sufixo)
         print("ok  senha e chave gravadas no banco e em api/.env")
         with entra_como_api(base, sufixo, senha) as api:
             confere_api(api, chave)
-        executa_testes(admin)
+        if contas:
+            print("Testes de isolamento pulados: o banco já tem contas.")
+            print("Atualize DB_PASSWORD e CONTEXT_KEY no servidor da API, com os valores novos de api/.env.")
+        else:
+            executa_testes(admin)
     print("Tudo certo.")
 
 

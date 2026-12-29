@@ -27,4 +27,12 @@ POS_API_URL="host=$PGHOST port=$PGPORT dbname=$BANCO user=pos_api password=$SENH
   "${PYTHON:-python3}" tests/conexao.py
 sql -f seed.sql
 sql -f tests/dados_ficticios.sql
+
+# O ensaio de restauração liga outro PostgreSQL, com os programas instalados neste computador.
+if [ -z "${SIGO_PG_DIR:-}" ]; then
+  SIGO_PG_DIR="$(ls -d /usr/lib/postgresql/*/ 2>/dev/null | sort -V | tail -1 || true)"
+fi
+SIGO_PG_DIR="${SIGO_PG_DIR%/}" \
+POS_ADMIN_URL="host=$PGHOST port=$PGPORT dbname=$BANCO user=$PGUSER password=${PGPASSWORD:-}" \
+  "${PYTHON:-python3}" tests/copia.py
 echo "Tudo certo."

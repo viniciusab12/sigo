@@ -160,7 +160,7 @@ Ou seja, um único descuido na API anulava o RLS, que existe justamente para pro
 | 9, pela API e direto no banco | PostgreSQL 17.12; no banco, também 16.16 | Passou |
 | 11, com a API recusando o início | PostgreSQL 17.12 | Passou |
 | 1 a 7, 10 e 13 | Supabase, PostgreSQL 17.12 | Passaram |
-| 12, sem login | Supabase | Passou; falta repetir com login, na 3.6 |
+| 12, sem e com login | Supabase | Passou |
 
 O teste 13 faz 19 tentativas, como contexto sem assinatura, assinatura de outro usuário, contexto vencido, leitura da chave e troca da função.
 

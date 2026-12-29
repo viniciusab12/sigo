@@ -14,7 +14,7 @@ Cada arquivo guarda uma decisão, o motivo e o que ela custa.
 | [008](008-tabelas-unicas.md) | Uma tabela para tarefas e uma para perfil | Aceita |
 | [009](009-motor-guloso.md) | Motor determinístico com dois grupos | Substituída por 012 |
 | [010](010-propostas-aprovacao.md) | Toda mudança automática passa por proposta aprovada | Aceita |
-| [011](011-hospedagem-inicial.md) | Planos gratuitos até o fim do MVP | Aceita em parte |
+| [011](011-hospedagem-inicial.md) | Planos gratuitos até o fim do MVP | Aceita |
 | [012](012-motor-por-prazo.md) | Motor ordenado por prazo, com bloco garantido | Aceita |
 | [013](013-proposta-imutavel.md) | Proposta imutável, conferida no servidor | Aceita |
 | [014](014-checagem-de-privilegios.md) | A API confere os próprios privilégios ao iniciar | Aceita |
@@ -27,6 +27,7 @@ Cada arquivo guarda uma decisão, o motivo e o que ela custa.
 | [021](021-regras-garantidas-no-banco.md) | O banco garante as regras de histórico e de soma | Aceita |
 | [022](022-desenvolvimento-sem-docker.md) | Desenvolvimento em um projeto gratuito, sem Docker | Aceita |
 | [023](023-dados-reais-no-mesmo-projeto.md) | Os dados reais ficam no projeto que já existe | Aceita |
+| [024](024-copia-em-python.md) | Cópia de segurança feita por um script próprio | Aceita |
 
 ## Como usar
 

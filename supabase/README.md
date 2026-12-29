@@ -14,6 +14,8 @@ Estes arquivos criam a estrutura do banco e a proteção dos dados. Foram aplica
 | `migrations/..._proposals.sql` | `proposals`, `proposal_items` |
 | `migrations/..._roles_policies.sql` | Papéis, privilégios e políticas RLS |
 | `seed.sql` | Dados fictícios |
+| `copia.py` | Cópia de segurança cifrada, ensaio e restauração |
+| `checks/api_automatica.py` | Confere, com login, que a API automática do Supabase não alcança os dados |
 | `checks/verificar_papel.sql` | Consulta que a API fará ao iniciar |
 | `configurar_api.py` | Cria o `api/.env` com a senha da API e a chave, e testa a segurança no projeto de desenvolvimento |
 | `prod-ca-2021.crt` | Certificado público do Supabase, usado para confirmar o servidor |
@@ -38,6 +40,7 @@ O processo completo está em `docs/migracoes.md`.
 | `falsificacao.sql` | Tentativas de se passar por outro usuário com SQL livre |
 | `conexao.py` | Conexões reais, pedidos simultâneos e checagem ao iniciar |
 | `dados_ficticios.sql` | Coerência dos dados de `seed.sql` |
+| `copia.py` | Cifra, cópia, ensaio de restauração e cópias adulteradas |
 
 Para executar, é preciso um PostgreSQL local, versão 16 ou mais nova, e o pacote `psycopg` no Python:
 

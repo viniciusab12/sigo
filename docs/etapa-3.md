@@ -1,7 +1,7 @@
 # Etapa 3: ambiente e primeiro caminho completo
 
 - Data: 29/12/2026
-- Estado: em andamento
+- Estado: concluída; relatório aguarda validação
 - Caminho no repositório: `docs/etapa-3.md`
 
 **Objetivo:** abrir o SIGO no iPhone, entrar com uma conta e ver um dado que veio do banco, passando pela API, com tudo publicado de graça. Ainda sem agenda nem tarefas.
@@ -105,8 +105,22 @@ No GitHub, em 29/12/2026:
 - a `main` foi protegida: só recebe mudanças por pull request com as três aprovadas;
 - um erro proposital, que faria a API aceitar logins vencidos, foi acusado, e o botão de integrar ficou bloqueado.
 
-### 3.6 Publicação: em andamento
+### 3.6 Publicação: concluída
 
 O desenho está em `docs/publicacao.md`. A versão web publicada foi montada e usada em um navegador, com login imitado, API verdadeira e banco temporário. A política de segurança bloqueou três tentativas de ataque.
 
-Falta: publicar a API e o app, trocar o Site URL do Supabase, abrir pelo iPhone com o computador desligado e tentar ler `pos` pela API automática com login.
+Em 29/12/2026:
+
+- API publicada no Render e app publicado na Expo, os dois sem cartão;
+- app aberto no Safari do iPhone, com login e perfil vindos dos serviços publicados;
+- `supabase/checks/api_automatica.py` executado pelo autor, com a própria conta: a API automática do Supabase não lê nem grava em `pos`, mesmo com login.
+
+### 3.7 Cópia de segurança: concluída
+
+`supabase/copia.py` cria a cópia cifrada, ensaia a restauração em um banco temporário e restaura. O desenho e os testes estão em `docs/backup.md`.
+
+Em 29/12/2026, o autor fez a primeira cópia real e a restaurou em ensaio, no Windows: dados iguais, ligações conferidas e proteção entre usuários funcionando.
+
+### 3.8 Relatório: entregue
+
+`docs/etapas/etapa-3.pdf`.
