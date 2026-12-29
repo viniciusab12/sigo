@@ -1,14 +1,14 @@
 # Publicação do SIGO
 
 - Data: 29/12/2026
-- Estado: preparada e testada fora dos serviços; falta publicar
+- Estado: em uso desde 29/12/2026
 - Caminho no repositório: `docs/publicacao.md`
 
-| Parte | Serviço | Plano |
-|---|---|---|
-| API | Render, na região Ohio | Gratuito, sem cartão |
-| App | Expo Hosting | Gratuito |
-| Banco e login | Supabase, na região Ohio | Gratuito |
+| Parte | Serviço | Plano | Endereço |
+|---|---|---|---|
+| API | Render, na região Ohio | Gratuito, sem cartão | https://sigo-api-f4vg.onrender.com |
+| App | Expo Hosting | Gratuito | https://sigo-viniciusab12.expo.app |
+| Banco e login | Supabase, na região Ohio | Gratuito | |
 
 ## API
 

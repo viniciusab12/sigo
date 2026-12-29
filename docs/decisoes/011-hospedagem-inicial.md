@@ -1,6 +1,6 @@
 # 011. Planos gratuitos até o fim do MVP
 
-- Situação: Aceita em parte
+- Situação: Aceita
 - Data: 29/12/2026
 
 ## Contexto
@@ -9,7 +9,7 @@ Não há receita nem outros usuários. O plano gratuito do Supabase pausa sem us
 
 ## Decisão
 
-Usar planos gratuitos até o fim do MVP, com exportação semanal do banco. O provedor da API ainda é uma proposta: o Render, a confirmar na etapa 3.
+Usar planos gratuitos até o fim do MVP, com exportação semanal do banco. O provedor da API é o Render, confirmado na etapa 3.
 
 ## Alternativas consideradas
 

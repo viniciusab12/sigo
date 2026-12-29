@@ -49,7 +49,7 @@ Tornar uma coluna obrigatória segue a mesma ideia: primeiro preencher os valore
 
 ## 5. Primeira aplicação no Supabase
 
-Feita no desenvolvimento em 29/12/2026, exceto a parte com login do item 8, que fica para a 3.6. Os itens 4 a 7 são executados por `supabase/configurar_api.py`, que só aceita um banco sem contas. Para isso, o certificado público do Supabase fica em `supabase/prod-ca-2021.crt`.
+Feita no desenvolvimento em 29/12/2026, e completada com o item 8, que `supabase/checks/api_automatica.py` repete quando for preciso. Os itens 4 a 7 são executados por `supabase/configurar_api.py`, que só aceita um banco sem contas. Para isso, o certificado público do Supabase fica em `supabase/prod-ca-2021.crt`.
 
 A opção `--remote` é obrigatória: sem ela, a ferramenta procura um banco local. Antes de confirmar, confira o código do projeto que aparece na tela.
 

@@ -14,6 +14,10 @@ Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e prop
 
 **Repositório:** https://github.com/viniciusab12/sigo
 
+**App:** https://sigo-viniciusab12.expo.app
+
+**API:** https://sigo-api-f4vg.onrender.com
+
 ## Fase 1
 
 | Tarefa | Documento | Situação |
@@ -34,7 +38,7 @@ Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e prop
 |---|---|---|
 | 1 | Arquitetura e decisões | Concluída, versão 1.1; relatório em `etapas/etapa-1.pdf` |
 | 2 | Banco do MVP e RLS | Concluída, versão 1.2; relatório em `etapas/etapa-2.pdf` |
-| 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Em andamento |
+| 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Concluída, aguarda validação; relatório em `etapas/etapa-3.pdf` |
 | 4 | Agenda, Tarefas e tela Hoje | Planejada |
 | 5 | Universidade | Planejada |
 | 6 | Motor e propostas | Planejada |
@@ -66,14 +70,15 @@ Relatório: `etapas/etapa-2.pdf`.
 | 3.3 Base da API | Concluída |
 | 3.4 Base do app | Concluída; validada no navegador e no iPhone |
 | 3.5 Verificações automáticas | Concluída |
-| 3.6 Publicação | Preparada; falta publicar |
-| 3.7 e 3.8 | Planejadas |
+| 3.6 Publicação | Concluída |
+| 3.7 Cópia de segurança | Concluída; primeira cópia real restaurada em ensaio |
+| 3.8 Relatório | Entregue; aguarda validação |
 
 Projeto no Supabase, usado também para os dados reais (decisão 023): organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Tarefa 3.6: publicar a API no Render e o app na Expo, seguindo `publicacao.md`.
+Validar o relatório da etapa 3 e começar a etapa 4: agenda, tarefas e tela Hoje. Antes, definir as horas disponíveis por semana.
 
 ## Pendências
 
@@ -81,12 +86,8 @@ Tarefa 3.6: publicar a API no Render e o app na Expo, seguindo `publicacao.md`.
 |---|---|
 | Horas disponíveis por semana | Antes da etapa 4, para decidir sobre TAR-4, UNI-5 e aprovação item por item |
 | Recuperação de senha (CON-2) | Antes do uso real |
-| Tentar ler `pos` pela API automática com login | Tarefa 3.6 |
-| Trocar o Site URL do Supabase, hoje `localhost:8081`, pelo endereço publicado | Tarefa 3.6 |
 | Cópia dos dados no aparelho para consulta sem internet (GER-2) | Etapa 4 |
-| Provedor da API (Render é a proposta) | Etapa 3 |
 | Base de cálculo dos 75% de frequência | Etapa 5 |
-| Armazenamento e ferramenta de cifra do backup | Etapa 3 |
 | Licença do código | Antes da publicação |
 
 ## Regras de trabalho

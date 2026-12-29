@@ -1,11 +1,11 @@
 # Cópia de segurança e recuperação do SIGO
 
-- Versão: 1.3
+- Versão: 2.0
 - Data: 29/12/2026
-- Estado: validado em 29/12/2026
+- Estado: em uso; primeira cópia real ensaiada em 29/12/2026
 - Caminho no repositório: `docs/backup.md`
 
-Tudo neste documento está **planejado**. O plano gratuito do Supabase não inclui backup, então a cópia é responsabilidade do projeto.
+O plano gratuito do Supabase não inclui cópia de segurança, então ela é responsabilidade do projeto. O script é `supabase/copia.py`.
 
 ## 1. Objetivo
 
@@ -14,50 +14,65 @@ Tudo neste documento está **planejado**. O plano gratuito do Supabase não incl
 | Perda máxima aceita | 7 dias | O que foi registrado desde a última cópia pode se perder |
 | Tempo para voltar | 1 dia | Prazo para restaurar e voltar a usar |
 
-São metas para um único usuário. Com outras pessoas usando o app, devem ser revistas.
+## 2. O que é copiado
 
-## 2. O que copiar
+- Todas as tabelas do esquema `pos`.
+- As contas do Supabase Auth: `auth.users` e `auth.identities`. Sem elas, os registros restaurados ficariam sem dono.
 
-- Os dados do esquema `pos`. A estrutura já está nas migrações.
-- As contas do Supabase Auth, que incluem as tabelas de contas e de formas de login. Sem elas, os registros restaurados em outro projeto ficariam sem dono.
+A estrutura não entra, porque já está nas migrações. A chave de assinatura também não: é mais seguro criar outra.
 
-As contas incluem o hash das senhas. Por isso, a cópia é sempre cifrada. A chave de assinatura (`pos_private`) não entra na cópia, porque é mais seguro criar outra.
+## 3. Uso
 
-## 3. Como
+Na pasta principal do projeto:
 
-1. Um script no computador do autor gera a cópia com `pg_dump`, usando o papel administrativo.
-2. O arquivo é cifrado antes de sair da pasta temporária.
-3. Vai para um armazenamento pessoal em nuvem, fora do GitHub.
-4. O script confere se o arquivo existe e tem tamanho plausível, e apaga o temporário.
+```powershell
+api\.venv\Scripts\python.exe supabase\copia.py criar
+api\.venv\Scripts\python.exe supabase\copia.py ensaiar backups\ARQUIVO.sigo
+```
 
-- **Quando:** uma vez por semana e antes de cada migração em produção.
-- **Quanto guardar:** as 4 últimas semanais e a primeira de cada um dos 6 últimos meses.
-- **Senha da cifra:** em um gerenciador de senhas. Sem ela, a cópia não pode ser aberta.
-
-**Por que não usar o GitHub Actions:** o repositório é público, e os arquivos gerados ali poderiam ser baixados por outras pessoas.
-
-## 4. Teste de restauração
-
-Uma cópia que nunca foi restaurada não é confiável. O teste é feito antes do uso com dados reais e a cada 3 meses:
-
-1. Em um banco vazio, aplicar as migrações, restaurar as contas e, por último, só os dados do esquema `pos`. As migrações criam a estrutura, os papéis e as proteções. Depois, definir a senha do `pos_api` e uma chave de assinatura nova. Durante a carga dos dados, os gatilhos precisam estar desligados, com `set session_replication_role = replica`, como indica a documentação do Supabase. Sem isso, a restauração falha, porque o banco recusa blocos de tarefas excluídas.
-2. Comparar a quantidade de linhas de cada tabela.
-3. Conferir as ligações entre as tabelas, que não são verificadas com os gatilhos desligados, e executar os testes de isolamento.
-4. Entrar com a conta e abrir a agenda.
-5. Registrar data, tempo gasto e problemas.
-
-### Ensaio já feito
-
-Com os dados fictícios, em PostgreSQL 16.16, uma cópia com tarefa e disciplina excluídas foi restaurada em outro banco. A restauração simples falhou, e a com gatilhos desligados funcionou. As 13 tabelas ficaram com a mesma quantidade de linhas, todas as ligações foram conferidas de novo e os testes de isolamento passaram. O ensaio não incluiu a cifra, o armazenamento nem as contas reais do Supabase.
-
-## 5. Quando fazer
-
-| Etapa | Atividade |
+| Comando | O que faz |
 |---|---|
-| 2 | Manter a estrutura em migrações |
-| 3 | Criar o script e testar a restauração com dados fictícios |
-| 4 | Começar as cópias semanais, junto com os dados reais |
+| `criar` | Lê tudo de uma vez só, cifra, grava em `backups/`, abre o arquivo de novo e compara |
+| `ensaiar` | Restaura em um PostgreSQL temporário no computador, compara valor por valor, confere as ligações, testa a proteção entre usuários e apaga tudo |
+| `restaurar` | Grava a cópia no projeto ligado, que precisa estar vazio |
 
-## 6. Pendência
+- **Quando copiar:** uma vez por semana e antes de cada migração.
+- **Onde guardar:** o arquivo cifrado vai também para uma nuvem pessoal, como o Google Drive. Uma cópia só no computador se perde junto com ele.
+- **Quando ensaiar:** a cada 3 meses e depois de mudar as tabelas.
+- **Senha da cópia:** 16 caracteres ou mais, em um gerenciador de senhas. **Sem ela, a cópia não abre, e ninguém consegue recuperá-la.**
 
-- Escolher o armazenamento e a ferramenta de cifra, na etapa 3.
+## 4. Como os dados são protegidos
+
+- Cifra AES-256-GCM, com a chave derivada da senha por Scrypt. Uma alteração em qualquer ponto do arquivo impede a abertura.
+- `criar` nunca grava dados sem cifra no disco.
+- `ensaiar` usa uma pasta temporária sem cifra por alguns segundos, apaga no final e avisa se não conseguir.
+- O PostgreSQL do ensaio é baixado e só é executado se a soma SHA-512 for a esperada. Ele aceita conexões só do próprio computador.
+- A pasta `backups/` é ignorada pelo Git.
+
+## 5. Recuperação de verdade
+
+1. Criar um projeto novo no Supabase, na região Ohio.
+2. Ligar a pasta a ele e aplicar as migrações, como em `migracoes.md`.
+3. Executar `copia.py restaurar ARQUIVO`.
+4. Executar `configurar_api.py --com-contas`, que cria outra senha e outra chave.
+5. Atualizar as variáveis no Render, `SUPABASE_URL` e `DB_USER` em `render.yaml`, e publicar o app com o novo endereço.
+6. Entrar com a conta. A senha de login continua a mesma.
+
+Durante a carga, os gatilhos ficam desligados, porque recusariam o histórico de itens excluídos. Por isso, o script confere cada ligação entre tabelas por conta própria.
+
+## 6. O que foi testado
+
+- Cópia e restauração com dados fictícios, textos difíceis e tarefa excluída com bloco, em PostgreSQL 16 e 17.
+- Senha errada, arquivo alterado em três pontos, cortado e de outro tipo: todos recusados.
+- Cópias adulteradas de propósito, com registros sem par, tabela faltando e coluna desconhecida: todas acusadas.
+- Restauração sobre um banco com dados: recusada.
+- Administrador sem superpoderes, como no Supabase, em um servidor imitado.
+
+Esses testes, menos o último, rodam no GitHub a cada mudança.
+
+**Não testado:** restaurar em um projeto novo do Supabase, porque não há vaga gratuita para criá-lo. O ensaio local prova que a cópia está completa e correta, mas não que o Supabase aceitará cada passo.
+
+## 7. Outras formas de perder dados
+
+- O Supabase pausa um projeto gratuito depois de um período sem uso. O uso diário evita isso.
+- Uma migração errada atinge os dados reais, porque há um só projeto (decisão 023). Daí a cópia antes de cada uma.

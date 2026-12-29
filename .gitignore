@@ -9,6 +9,7 @@
 *.dump
 *.backup
 backups/
+*.sigo
 
 # Python
 .venv/
