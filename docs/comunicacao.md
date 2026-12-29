@@ -1,12 +1,12 @@
 # Comunicação entre app, API e banco do SIGO
 
-- Versão: 1.2
+- Versão: 1.3
 - Data: 29/12/2026
 - Estado: validado em 29/12/2026
 - Caminho no repositório: `docs/comunicacao.md`
 - Depende de: `docs/arquitetura.md` 0.1 e `docs/casos-de-uso.md` 0.1
 
-Tudo neste documento está **planejado**. Nada foi implementado.
+Implementados na etapa 3: a verificação do token, a leitura do perfil e o formato de erro. O restante está **planejado**.
 
 ## 1. Login e sessão
 
@@ -185,6 +185,7 @@ Uma proposta pendente é tratada como expirada quando todos os seus horários j�
 | 409 | Conflito com o estado atual | Mostra as opções |
 | 422 | Dados inválidos | Indica o campo |
 | 500 | Falha interna | Mostra mensagem genérica e opção de repetir |
+| 503 | Não foi possível buscar a chave que confere o login | Mantém a sessão e oferece repetir |
 
 ### Formato de erro
 

@@ -50,3 +50,24 @@ Feito em 29/12/2026, no projeto de desenvolvimento:
 A mesma tentativa com login fica para a 3.4, quando existir uma conta.
 
 Não executados no Supabase: `estrutura.sql` e `conexao.py`, que rodam só em bancos temporários.
+
+### 3.3 Base da API: concluída
+
+- configuração lida do ambiente, com recusa de valores ausentes ou inválidos;
+- token conferido com a chave pública do Supabase: assinatura, algoritmo, emissor, público, validade e papel;
+- transação em nome do usuário assinado, confirmada antes de a resposta sair;
+- checagem do banco e da chave ao iniciar;
+- formato único de erro e log sem dados pessoais;
+- rota `GET /v1/profile`, que cria o perfil no primeiro acesso;
+- teste que compara as classes em Python com as tabelas reais.
+
+São 49 testes, executados em Python 3.15 beta e PostgreSQL 17.12. Para conferir os testes, 22 erros foram colocados no código de propósito. Os testes acusaram 21. O outro, aceitar um algoritmo a mais, não abriu brecha: a biblioteca de tokens também amarra o algoritmo à chave.
+
+No computador do autor, em 29/12/2026, com Windows e Python 3.15.2:
+
+- 30 testes passaram e 19, que precisam de um PostgreSQL local, foram pulados;
+- a API iniciou com o banco do Supabase, depois de conferir o papel e a chave;
+- `/health` respondeu e `/v1/profile`, sem login, devolveu `invalid_token`;
+- o projeto publica uma chave ES256, o formato que a API espera.
+
+Ainda não testado: um token emitido pelo Supabase. Depende de uma conta e fica para a 3.4.

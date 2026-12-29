@@ -10,7 +10,7 @@ Este arquivo permite continuar o projeto em outra conversa. Atualize ao fim de c
 
 Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e propõe horários, sempre com aprovação do usuário. O MVP tem Agenda, Tarefas, Universidade, motor de planejamento e tela Hoje.
 
-**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está aplicado e testado no Supabase, no projeto de desenvolvimento. A API e o app ainda não existem.
+**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está aplicado e testado no Supabase, no projeto de desenvolvimento. A API tem a base e a rota de perfil. O app ainda não existe.
 
 **Repositório:** https://github.com/viniciusab12/sigo
 
@@ -63,13 +63,14 @@ Relatório: `etapas/etapa-2.pdf`.
 |---|---|
 | 3.1 Ferramentas e repositório | Concluída |
 | 3.2 Banco no Supabase | Concluída |
-| 3.3 a 3.8 | Planejadas |
+| 3.3 Base da API | Concluída; o token emitido pelo Supabase será testado na 3.4 |
+| 3.4 a 3.8 | Planejadas |
 
 Projeto de desenvolvimento no Supabase: organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Tarefa 3.3 de `etapa-3.md`: a base da API.
+Tarefa 3.4 de `etapa-3.md`: login e tela Hoje com o perfil. Antes, saber a versão do SDK mostrada pelo Expo Go no iPhone.
 
 ## Pendências
 

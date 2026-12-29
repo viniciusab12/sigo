@@ -1,12 +1,12 @@
 # Segurança do acesso ao banco do SIGO
 
-- Versão: 2.1
+- Versão: 2.2
 - Data: 29/12/2026
 - Estado: validado em 29/12/2026
 - Caminho no repositório: `docs/seguranca-banco.md`
 - Usado nas etapas 2 (papéis e políticas) e 3 (conexão da API)
 
-Papéis, privilégios e políticas estão **escritos em SQL e testados fora do Supabase**. O código da API, seções 4 e 5, está **planejado**.
+Papéis, privilégios e políticas estão **aplicados e testados no projeto de desenvolvimento do Supabase**. O código da API, seções 4 e 5, está **implementado e testado** em banco temporário.
 
 ## 1. Papéis
 
@@ -157,13 +157,14 @@ Ou seja, um único descuido na API anulava o RLS, que existe justamente para pro
 |---|---|---|
 | 1 a 6, 10 e 13 | PostgreSQL 16.16, 17.12 e 19.0 | Passaram |
 | 7, 8 e 14, com conexões reais | PostgreSQL 16.16 e 17.12 | Passaram |
-| 9, só no banco, com 20 conexões simultâneas | PostgreSQL 16.16 e 17.12 | Passou; falta repetir pela API |
-| 11, só a consulta | PostgreSQL 16.16 e 17.12 | Passou; falta a API recusar o início |
-| 12 | Depende do projeto no Supabase | Etapa 3 |
+| 9, pela API e direto no banco | PostgreSQL 17.12; no banco, também 16.16 | Passou |
+| 11, com a API recusando o início | PostgreSQL 17.12 | Passou |
+| 1 a 7, 10 e 13 | Supabase, PostgreSQL 17.12 | Passaram |
+| 12, sem login | Supabase | Passou; falta repetir com login, na 3.4 |
 
 O teste 13 faz 19 tentativas, como contexto sem assinatura, assinatura de outro usuário, contexto vencido, leitura da chave e troca da função.
 
-Para conferir os próprios testes, proteções foram removidas de propósito, entre elas a conferência da assinatura e a da validade. Os testes acusaram cada uma. Tudo precisa ser repetido no Supabase, na etapa 3.
+Para conferir os próprios testes, proteções foram removidas de propósito, entre elas a conferência da assinatura e a da validade. Os testes acusaram cada uma. Os testes que gravam dados com conexões simultâneas não rodam no Supabase.
 
 ## 8. Se houver vazamento
 

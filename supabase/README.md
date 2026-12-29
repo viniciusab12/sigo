@@ -15,7 +15,7 @@ Estes arquivos criam a estrutura do banco e a proteção dos dados. Foram aplica
 | `migrations/..._roles_policies.sql` | Papéis, privilégios e políticas RLS |
 | `seed.sql` | Dados fictícios |
 | `checks/verificar_papel.sql` | Consulta que a API fará ao iniciar |
-| `configurar_api.py` | Gera a senha da API e a chave, e testa a segurança no projeto de desenvolvimento |
+| `configurar_api.py` | Cria o `api/.env` com a senha da API e a chave, e testa a segurança no projeto de desenvolvimento |
 | `prod-ca-2021.crt` | Certificado público do Supabase, usado para confirmar o servidor |
 | `config.jsonc` | Configuração da ferramenta do Supabase |
 | `tests/executar.sh` | Executa todos os testes em um banco temporário |

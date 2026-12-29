@@ -54,7 +54,8 @@ def grava_segredos(admin, base, sufixo):
     provisorio.write_text(
         "# Segredos da API no ambiente de desenvolvimento. Não versionar nem compartilhar.\n"
         f"DB_HOST={base['host']}\nDB_PORT={base['port']}\nDB_NAME={base['dbname']}\n"
-        f"DB_USER=pos_api{sufixo}\nDB_PASSWORD={senha}\nCONTEXT_KEY={chave.hex()}\n",
+        f"DB_USER=pos_api{sufixo}\nDB_PASSWORD={senha}\nCONTEXT_KEY={chave.hex()}\n"
+        f"SUPABASE_URL=https://{sufixo.lstrip('.') or 'local'}.supabase.co\n",
         encoding="utf-8",
     )
     try:
