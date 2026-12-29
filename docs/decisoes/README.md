@@ -25,7 +25,8 @@ Cada arquivo guarda uma decisão, o motivo e o que ela custa.
 | [019](019-contexto-assinado.md) | O usuário informado ao banco é assinado pela API | Aceita |
 | [020](020-exclusao-logica.md) | Exclusão lógica para tarefas, avaliações e disciplinas | Aceita |
 | [021](021-regras-garantidas-no-banco.md) | O banco garante as regras de histórico e de soma | Aceita |
-| [022](022-desenvolvimento-sem-docker.md) | Desenvolvimento em um projeto gratuito, sem Docker | Aceita em parte |
+| [022](022-desenvolvimento-sem-docker.md) | Desenvolvimento em um projeto gratuito, sem Docker | Aceita |
+| [023](023-dados-reais-no-mesmo-projeto.md) | Os dados reais ficam no projeto que já existe | Aceita |
 
 ## Como usar
 

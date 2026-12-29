@@ -1,0 +1,51 @@
+# Publicação do SIGO
+
+- Data: 29/12/2026
+- Estado: preparada e testada fora dos serviços; falta publicar
+- Caminho no repositório: `docs/publicacao.md`
+
+| Parte | Serviço | Plano |
+|---|---|---|
+| API | Render, na região Ohio | Gratuito, sem cartão |
+| App | Expo Hosting | Gratuito |
+| Banco e login | Supabase, na região Ohio | Gratuito |
+
+## API
+
+O arquivo `render.yaml` descreve o serviço. O Render publica sozinho cada mudança da `main` que passou nas verificações do GitHub.
+
+Três valores são digitados no painel e nunca entram no repositório: `DB_PASSWORD`, `CONTEXT_KEY` e `ALLOWED_ORIGINS`. Os dois primeiros são os mesmos de `api/.env`.
+
+**Limites do plano gratuito**
+- A API dorme depois de 15 minutos sem uso, e a volta leva cerca de um minuto. O app avisa.
+- São 750 horas por mês, o bastante para um serviço ligado o mês inteiro.
+- Se um limite for passado, o serviço é suspenso até o mês seguinte. Sem cartão cadastrado, não há cobrança.
+
+## App
+
+Na pasta `mobile`:
+
+```powershell
+npm.cmd run publish:web
+```
+
+O comando monta a versão web, acrescenta a política de segurança e envia. O endereço da API fica em `mobile/.env.production`.
+
+### Política de segurança da página
+
+`scripts/finish-web.mjs` grava na página uma lista do que ela pode fazer: carregar código só do próprio endereço e conversar só com a API e o Supabase. Em teste no navegador, foram bloqueados o envio do token para outro endereço, um script injetado e uma imagem externa.
+
+**Limitação:** a política fica dentro da página, e não em um cabeçalho do servidor. Por isso, ela não impede que outro site exiba o SIGO dentro de uma moldura.
+
+## Na tela de início do iPhone
+
+1. Abrir o endereço no Safari.
+2. Tocar em compartilhar e em **Adicionar à Tela de Início**.
+
+## Se algo der errado
+
+| Situação | O que fazer |
+|---|---|
+| A API não inicia | Ler o log no painel do Render. A checagem do banco diz qual proteção falhou |
+| Versão nova com defeito | No Render, voltar para a publicação anterior; no app, `eas deploy:alias` aponta para a anterior |
+| Suspeita de vazamento | Seguir `seguranca-banco.md`, seção 8 |

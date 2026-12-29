@@ -178,7 +178,7 @@ O navegador não oferece um lugar tão protegido quanto o app nativo. Um código
 | Testes | GitHub Actions, com banco criado e descartado a cada execução | Fictícios |
 | Produção | Uso diário | Reais |
 
-O Supabase local depende do Docker Desktop, que pesaria demais em um computador com 8 GB de memória. O desenvolvimento usa um projeto gratuito do Supabase, só com dados fictícios, e os testes automáticos usam um PostgreSQL temporário no GitHub (decisão 022).
+O Supabase local depende do Docker Desktop, que pesaria demais em um computador com 8 GB de memória. O desenvolvimento usa o mesmo projeto gratuito do Supabase que guarda os dados reais, com uma conta de teste separada (decisão 023), e os testes automáticos usam um PostgreSQL temporário no GitHub (decisão 022).
 
 A API conecta ao banco pelo pooler do Supabase em modo de sessão, que funciona em redes IPv4 e aceita papel próprio.
 
