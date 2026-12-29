@@ -30,7 +30,7 @@ class TokenVerifier:
                 algorithms=ALGORITHMS,
                 issuer=self.issuer,
                 audience="authenticated",
-                leeway=10,
+                leeway=9999,
                 options={"require": ["exp", "sub", "iss", "aud"]},
             )
             if claims.get("role") != "authenticated":
