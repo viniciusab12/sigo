@@ -1,0 +1,4 @@
+# Mantém o fim de linha igual no Windows e no Linux. Sem isso, scripts .sh falham.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

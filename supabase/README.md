@@ -1,0 +1,48 @@
+# Banco de dados do SIGO
+
+Estes arquivos criam a estrutura do banco e a proteção dos dados. Ainda não foram aplicados a nenhum projeto no Supabase.
+
+## Conteúdo
+
+| Caminho | O que faz |
+|---|---|
+| `migrations/..._base.sql` | Esquema `pos` e atualização automática de `updated_at` |
+| `migrations/..._profile_goals.sql` | `profiles`, `goals` |
+| `migrations/..._academic.sql` | `terms`, `subjects`, `assessments`, `absences` |
+| `migrations/..._tasks.sql` | `tasks`, `task_dependencies` |
+| `migrations/..._blocks_events.sql` | `planned_blocks`, `events`, `event_exceptions` |
+| `migrations/..._proposals.sql` | `proposals`, `proposal_items` |
+| `migrations/..._roles_policies.sql` | Papéis, privilégios e políticas RLS |
+| `seed.sql` | Dados fictícios |
+| `checks/verificar_papel.sql` | Consulta que a API fará ao iniciar |
+| `tests/executar.sh` | Executa todos os testes em um banco temporário |
+
+## Regras
+
+1. Depois de aplicada em produção, uma migração não é editada. Uma mudança é uma nova migração.
+2. Toda tabela nova precisa de RLS, política, privilégios e dados em `tests/isolamento.sql`. Sem isso, os testes falham.
+3. Toda ligação entre tabelas de `pos` inclui o `user_id`.
+4. A senha do `pos_api` e a chave de assinatura nunca entram no repositório.
+
+O processo completo está em `docs/migracoes.md`.
+
+## Testes
+
+| Arquivo | Confere |
+|---|---|
+| `estrutura.sql` | Restrições, ligações e exclusões |
+| `isolamento.sql` | Acesso entre usuários em todas as tabelas |
+| `falsificacao.sql` | Tentativas de se passar por outro usuário com SQL livre |
+| `conexao.py` | Conexões reais, pedidos simultâneos e checagem ao iniciar |
+| `dados_ficticios.sql` | Coerência dos dados de `seed.sql` |
+
+Para executar, é preciso um PostgreSQL local, versão 16 ou mais nova, e o pacote `psycopg` no Python:
+
+```bash
+pip install "psycopg[binary]"
+PGHOST=localhost PGUSER=postgres PGPASSWORD=sua_senha bash supabase/tests/executar.sh
+```
+
+O script cria um banco temporário e o apaga no final. Ele se recusa a usar um servidor que não seja local, mas cria os papéis `pos_api` e `pos_user` nesse servidor e troca a senha do `pos_api`.
+
+O passo a passo para Windows será feito na etapa 3. `apoio_local.sql` imita partes do Supabase e nunca deve ser executado nele.

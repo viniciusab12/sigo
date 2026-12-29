@@ -1,0 +1,88 @@
+# Estado do projeto SIGO
+
+Última atualização: 29/12/2026
+
+Este arquivo permite continuar o projeto em outra conversa. Atualize ao fim de cada sessão.
+
+## Resumo
+
+**Nome:** SIGO, desde 29/12/2026. Antes, Personal Operating System (POS). O esquema `pos` e os papéis `pos_api` e `pos_user` do banco mantêm o nome interno.
+
+Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e propõe horários, sempre com aprovação do usuário. O MVP tem Agenda, Tarefas, Universidade, motor de planejamento e tela Hoje.
+
+**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está escrito em SQL e testado fora do Supabase. A API e o app ainda não existem.
+
+## Fase 1
+
+| Tarefa | Documento | Situação |
+|---|---|---|
+| 1.1 Escopo | `escopo.md` | Validado |
+| 1.2 Requisitos | `requisitos.md` | Validado |
+| 1.3 Casos de uso | `casos-de-uso.md` | Validado |
+| 1.4 Arquitetura | `arquitetura.md` | Validado |
+| 1.5 Comunicação | `comunicacao.md` | Validado |
+| 1.6 Motor | `motor.md` | Validado |
+| 1.7 Decisões | `decisoes/` | Validado |
+| 1.8 Repositório | `repositorio.md` | Validado |
+| 1.9 Riscos e estado | `riscos.md` e este arquivo | Validado |
+
+## Etapas do projeto
+
+| Etapa | Entrega | Situação |
+|---|---|---|
+| 1 | Arquitetura e decisões | Concluída, versão 1.1; relatório em `etapas/etapa-1.pdf` |
+| 2 | Banco do MVP e RLS | Concluída, versão 1.2; relatório em `etapas/etapa-2.pdf` |
+| 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Em andamento |
+| 4 | Agenda, Tarefas e tela Hoje | Planejada |
+| 5 | Universidade | Planejada |
+| 6 | Motor e propostas | Planejada |
+| - | Fim do MVP: duas semanas de uso real | Planejada |
+| 7 | Assistente de consulta | Planejada |
+| 8 | Projetos e Carreira | Planejada |
+| 9 | Finanças e Treinamento | Planejada |
+| 10 | Assistente com propostas | Planejada |
+| 11 | Publicação e portfólio | Planejada |
+
+## Etapa 2
+
+| Tarefa | Arquivo | Situação |
+|---|---|---|
+| 2.1 Modelo conceitual | `modelo-conceitual.md` | Validado |
+| 2.2 Modelo lógico | `modelo-logico.md` | Validado |
+| 2.3 Scripts das tabelas | `../supabase/migrations/` | Validado; testado fora do Supabase |
+| 2.4 Papéis, políticas RLS e isolamento | `seguranca-banco.md` | Validado; testado fora do Supabase |
+| 2.5 Migração e dados fictícios | `migracoes.md` e `../supabase/seed.sql` | Validado |
+
+Relatório: `etapas/etapa-2.pdf`.
+
+## Próximo passo
+
+Tarefa 3.1 de `etapa-3.md`: instalar as ferramentas no Windows e publicar o repositório.
+
+## Pendências
+
+| Pendência | Necessária em |
+|---|---|
+| Horas disponíveis por semana | Antes da etapa 4, para decidir sobre TAR-4, UNI-5 e aprovação item por item |
+| Versão do SDK mostrada pelo Expo Go no iPhone | Tarefa 3.4 |
+| Computador roda Docker Desktop? | Etapa 3 |
+| Provedor da API (Render é a proposta) | Etapa 3 |
+| Base de cálculo dos 75% de frequência | Etapa 5 |
+| Armazenamento e ferramenta de cifra do backup | Etapa 3 |
+| Licença do código | Antes da publicação |
+
+## Regras de trabalho
+
+- Uma tarefa por vez, com validação do autor antes de seguir.
+- Explicar o conceito e o motivo das decisões importantes.
+- Entregar arquivos completos, com caminho, comandos e forma de testar.
+- Diferenciar planejado, em desenvolvimento, implementado, testado e validado.
+- Mudança de escopo ou decisão deve ser registrada.
+- Ao fim de cada etapa, gerar um relatório em PDF que explique cada parte, em `docs/etapas/`.
+- Nos relatórios em PDF: uma só fonte no texto, sem fonte de código, sem citações numeradas e sem marcas de texto de IA.
+
+## Como retomar em outra conversa
+
+Envie a pasta `docs` e escreva:
+
+> Continue o projeto SIGO. Leia primeiro `docs/estado.md` e depois os documentos citados nele. Siga as regras de trabalho e comece pelo próximo passo.

@@ -1,0 +1,34 @@
+# Segredos: nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Cópias do banco
+*.dump
+*.backup
+backups/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Node e Expo
+node_modules/
+.expo/
+dist/
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

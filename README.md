@@ -1,0 +1,38 @@
+# SIGO
+
+**Sistema Inteligente de Gestão e Organização pessoal**
+
+Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos e propõe uma organização do tempo. Nenhuma mudança automática é feita sem aprovação do usuário.
+
+**Situação:** em planejamento. A estrutura do banco está escrita em SQL e testada localmente. A API e o app ainda não existem.
+
+## Tecnologias previstas
+
+- App: React Native, Expo e TypeScript, com versão web do mesmo código.
+- API: Python e FastAPI.
+- Banco e login: PostgreSQL e Supabase, com isolamento por usuário (RLS).
+
+## Documentação
+
+- [Estado do projeto](docs/estado.md)
+- [Escopo](docs/escopo.md)
+- [Requisitos](docs/requisitos.md)
+- [Casos de uso](docs/casos-de-uso.md)
+- [Arquitetura](docs/arquitetura.md)
+- [Comunicação](docs/comunicacao.md)
+- [Motor de planejamento](docs/motor.md)
+- [Modelo conceitual do banco](docs/modelo-conceitual.md)
+- [Modelo lógico do banco](docs/modelo-logico.md)
+- [Segurança do banco](docs/seguranca-banco.md)
+- [Migrações](docs/migracoes.md)
+- [Cópia de segurança](docs/backup.md)
+- [Revisão da etapa 1](docs/revisao-etapa-1.md)
+- [Scripts do banco](supabase/README.md)
+- [Etapa 3, em andamento](docs/etapa-3.md)
+- [Dependências entre tarefas](docs/dependencias.md)
+- [Revisão da etapa 2](docs/revisao-etapa-2.md)
+- [Decisões](docs/decisoes/README.md)
+- [Repositório e padrões](docs/repositorio.md)
+- [Riscos](docs/riscos.md)
+- [Relatório da etapa 1 em PDF](docs/etapas/etapa-1.pdf)
+- [Relatório da etapa 2 em PDF](docs/etapas/etapa-2.pdf)
