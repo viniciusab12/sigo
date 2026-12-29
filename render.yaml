@@ -1,0 +1,37 @@
+# Publicação da API no Render, no plano gratuito. Os valores com "sync: false" são digitados no painel.
+services:
+  - type: web
+    name: sigo-api
+    runtime: python
+    plan: free
+    region: ohio # a mesma do banco
+    branch: main
+    autoDeployTrigger: checksPass # só publica o que passou nas verificações do GitHub
+    # Sem rootDir: a API lê a checagem do banco e o certificado, que ficam na pasta supabase.
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: cd api && uvicorn app.main:create_app --factory --no-access-log --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - api/**
+        - supabase/checks/**
+        - supabase/prod-ca-2021.crt
+        - render.yaml
+      ignoredPaths:
+        - api/tests/**
+        - "**/*.md"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.15.2
+      - key: DB_HOST
+        value: aws-0-us-east-2.pooler.supabase.com
+      - key: DB_USER
+        value: pos_api.cmevccppeyufpaegojzs
+      - key: SUPABASE_URL
+        value: https://cmevccppeyufpaegojzs.supabase.co
+      - key: DB_PASSWORD
+        sync: false
+      - key: CONTEXT_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

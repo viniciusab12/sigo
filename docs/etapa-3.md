@@ -27,7 +27,7 @@ Agenda, tarefas, universidade, motor e qualquer dado pessoal real. Os dados reai
 
 | Pendência | Bloqueia |
 |---|---|
-| Onde ficam os dados reais, já que os dois projetos gratuitos estão em uso | Publicação, na 3.6 |
+| Nenhuma no momento | |
 
 ## Andamento
 
@@ -95,8 +95,18 @@ Ainda não testado: ler `pos` pela API automática com login. Fica para a 3.6.
 
 Fora desta tarefa: recuperação de senha e cópia dos dados para consulta sem internet.
 
-### 3.5 Verificações automáticas: em andamento
+### 3.5 Verificações automáticas: concluída
 
 O desenho está em `docs/verificacoes.md`. Todos os passos foram executados em uma cópia limpa do repositório, fora do GitHub, e passaram: testes do banco, 50 testes da API e 25 do app. A busca por segredos encontrou cinco segredos falsos plantados, mesmo depois de apagados.
 
-Falta: primeira execução no GitHub, erro proposital barrado e proteção da `main`.
+No GitHub, em 29/12/2026:
+
+- as três verificações passaram na primeira execução, inclusive os testes de banco que o computador do autor pula;
+- a `main` foi protegida: só recebe mudanças por pull request com as três aprovadas;
+- um erro proposital, que faria a API aceitar logins vencidos, foi acusado, e o botão de integrar ficou bloqueado.
+
+### 3.6 Publicação: em andamento
+
+O desenho está em `docs/publicacao.md`. A versão web publicada foi montada e usada em um navegador, com login imitado, API verdadeira e banco temporário. A política de segurança bloqueou três tentativas de ataque.
+
+Falta: publicar a API e o app, trocar o Site URL do Supabase, abrir pelo iPhone com o computador desligado e tentar ler `pos` pela API automática com login.

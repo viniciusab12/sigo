@@ -1,7 +1,7 @@
 # Verificações automáticas do SIGO
 
 - Data: 29/12/2026
-- Estado: escritas e executadas fora do GitHub; falta a primeira execução nele
+- Estado: em uso; um erro proposital foi barrado em 29/12/2026
 - Caminho no repositório: `docs/verificacoes.md`
 
 O GitHub executa estas verificações em cada pull request e em cada mudança na `main`. O arquivo é `.github/workflows/verificacoes.yml`.

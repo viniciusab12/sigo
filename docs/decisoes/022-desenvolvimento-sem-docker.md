@@ -1,6 +1,6 @@
 # 022. Desenvolvimento em um projeto gratuito, sem Docker
 
-- Situação: Aceita em parte. Falta definir onde ficam os dados reais.
+- Situação: Aceita. A parte dos dados reais foi definida na 023.
 - Data: 29/12/2026
 - Ajusta: 011
 
@@ -23,7 +23,7 @@ Onde desenvolver e testar o banco sem travar o computador e sem pagar.
 
 - **Desenvolvimento:** projeto gratuito no Supabase, na região Ohio, só com dados fictícios.
 - **Testes automáticos:** PostgreSQL temporário no GitHub Actions.
-- **Dados reais:** a definir na tarefa 3.6.
+- **Dados reais:** definidos na decisão 023.
 
 O plano gratuito permite dois projetos ativos, e o autor já usa um deles em outro trabalho. O plano anterior, de criar mais um projeto para os dados reais, não cabe nesse limite.
 

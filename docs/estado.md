@@ -65,14 +65,15 @@ Relatório: `etapas/etapa-2.pdf`.
 | 3.2 Banco no Supabase | Concluída |
 | 3.3 Base da API | Concluída |
 | 3.4 Base do app | Concluída; validada no navegador e no iPhone |
-| 3.5 Verificações automáticas | Escritas e testadas fora do GitHub; falta a primeira execução nele |
-| 3.6 a 3.8 | Planejadas |
+| 3.5 Verificações automáticas | Concluída |
+| 3.6 Publicação | Preparada; falta publicar |
+| 3.7 e 3.8 | Planejadas |
 
-Projeto de desenvolvimento no Supabase: organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
+Projeto no Supabase, usado também para os dados reais (decisão 023): organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Validar a 3.5: abrir o primeiro pull request, ver um erro proposital ser barrado e proteger a `main`. Depois, a 3.6, a publicação.
+Tarefa 3.6: publicar a API no Render e o app na Expo, seguindo `publicacao.md`.
 
 ## Pendências
 
@@ -83,7 +84,6 @@ Validar a 3.5: abrir o primeiro pull request, ver um erro proposital ser barrado
 | Tentar ler `pos` pela API automática com login | Tarefa 3.6 |
 | Trocar o Site URL do Supabase, hoje `localhost:8081`, pelo endereço publicado | Tarefa 3.6 |
 | Cópia dos dados no aparelho para consulta sem internet (GER-2) | Etapa 4 |
-| Onde ficam os dados reais sem um terceiro projeto gratuito (decisão 022) | Tarefa 3.6 |
 | Provedor da API (Render é a proposta) | Etapa 3 |
 | Base de cálculo dos 75% de frequência | Etapa 5 |
 | Armazenamento e ferramenta de cifra do backup | Etapa 3 |
