@@ -1,0 +1,110 @@
+# Executado em cada pull request e em cada mudança na main. Descrito em docs/verificacoes.md.
+name: Verificações
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# As verificações só leem o código. Nenhuma senha do projeto é usada aqui.
+permissions:
+  contents: read
+
+# Um envio novo na mesma branch cancela a verificação anterior.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  api:
+    name: Banco e API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: temporaria # o banco existe só durante esta execução
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: temporaria
+    steps:
+      # As ações são fixadas pelo código do commit: uma etiqueta poderia ser trocada por outra pessoa.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+          cache: pip
+          cache-dependency-path: api/requirements*.txt
+      - name: Instalar bibliotecas
+        run: pip install -r api/requirements-dev.txt
+      - name: Regras de código
+        working-directory: api
+        run: ruff check . && ruff format --check .
+      - name: Testes do banco
+        run: bash supabase/tests/executar.sh
+      - name: Testes da API
+        working-directory: api
+        run: python -m pytest
+
+  app:
+    name: App
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Instalar bibliotecas
+        run: npm ci
+      - name: Regras de código
+        run: npm run lint -- --max-warnings 0
+      - name: Tipos gerados a partir da API estão em dia
+        run: npm run types && git diff --exit-code src/lib/api-types.ts
+      - name: Tipos
+        run: npm run typecheck
+      - name: Testes
+        run: npm test
+      - name: Montar a versão web
+        run: npx expo export --platform web
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: https://exemplo.supabase.co
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_teste
+          EXPO_PUBLIC_API_URL: https://api.exemplo
+
+  segredos:
+    name: Busca por segredos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # todo o histórico: um segredo apagado depois continua visível no commit antigo
+          persist-credentials: false
+      - name: Baixar o gitleaks e conferir o arquivo
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP" gitleaks
+      - name: Procurar senhas e chaves
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --verbose .'
