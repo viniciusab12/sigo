@@ -27,5 +27,26 @@ Agenda, tarefas, universidade, motor e qualquer dado pessoal real. Os dados reai
 
 | Pendência | Bloqueia |
 |---|---|
-| O computador roda o Docker Desktop? | Escolha do ambiente de desenvolvimento do banco, na 3.2 |
+| Onde ficam os dados reais, já que os dois projetos gratuitos estão em uso | Publicação, na 3.6 |
 | Versão do SDK mostrada pelo Expo Go no iPhone | Criação do app, na 3.4 |
+
+## Andamento
+
+### 3.1 Ferramentas e repositório: concluída
+
+Git 2.56.1, Node 26.13.1, Python 3.15.2 e VS Code 1.151.1 no Windows. Repositório publicado no GitHub.
+
+### 3.2 Banco no Supabase: concluída
+
+Feito em 29/12/2026, no projeto de desenvolvimento:
+
+- sete migrações aplicadas, com 13 tabelas e RLS nas 13;
+- senha do `pos_api` e chave de assinatura geradas por `supabase/configurar_api.py`, sem aparecer na tela;
+- entrada como `pos_api` pelo pooler, com o certificado do servidor conferido;
+- checagem do papel sem problemas, assinatura verdadeira aceita e assinatura falsa recusada;
+- testes de isolamento e de falsificação aprovados, sem deixar dados;
+- leitura de `pos` pela API automática, sem login, recusada com o erro PGRST106: só `public` e `graphql_public` estão expostos.
+
+A mesma tentativa com login fica para a 3.4, quando existir uma conta.
+
+Não executados no Supabase: `estrutura.sql` e `conexao.py`, que rodam só em bancos temporários.

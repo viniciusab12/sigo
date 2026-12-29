@@ -1,6 +1,6 @@
 # Banco de dados do SIGO
 
-Estes arquivos criam a estrutura do banco e a proteção dos dados. Ainda não foram aplicados a nenhum projeto no Supabase.
+Estes arquivos criam a estrutura do banco e a proteção dos dados. Foram aplicados ao projeto de desenvolvimento em 29/12/2026.
 
 ## Conteúdo
 
@@ -15,6 +15,9 @@ Estes arquivos criam a estrutura do banco e a proteção dos dados. Ainda não f
 | `migrations/..._roles_policies.sql` | Papéis, privilégios e políticas RLS |
 | `seed.sql` | Dados fictícios |
 | `checks/verificar_papel.sql` | Consulta que a API fará ao iniciar |
+| `configurar_api.py` | Gera a senha da API e a chave, e testa a segurança no projeto de desenvolvimento |
+| `prod-ca-2021.crt` | Certificado público do Supabase, usado para confirmar o servidor |
+| `config.jsonc` | Configuração da ferramenta do Supabase |
 | `tests/executar.sh` | Executa todos os testes em um banco temporário |
 
 ## Regras
@@ -45,4 +48,4 @@ PGHOST=localhost PGUSER=postgres PGPASSWORD=sua_senha bash supabase/tests/execut
 
 O script cria um banco temporário e o apaga no final. Ele se recusa a usar um servidor que não seja local, mas cria os papéis `pos_api` e `pos_user` nesse servidor e troca a senha do `pos_api`.
 
-O passo a passo para Windows será feito na etapa 3. `apoio_local.sql` imita partes do Supabase e nunca deve ser executado nele.
+No Windows, estes testes rodam pelo GitHub Actions, a partir da tarefa 3.5. `apoio_local.sql` imita partes do Supabase e nunca deve ser executado nele.

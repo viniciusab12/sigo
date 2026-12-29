@@ -20,7 +20,7 @@ As avaliações de chance e impacto são julgamentos, não medições. Este docu
 | R9 | Código que o autor não sabe explicar | Média | Alto | Travar ao explicar um arquivo | Revisão ao fim de cada tarefa | Parar e refazer a parte com explicação |
 | R10 | Mudança nos planos gratuitos | Média | Médio | Aviso do provedor | Decisão 011 com alternativa | Migrar ou pagar o plano mínimo |
 | R11 | Atualização do Expo quebrar o app | Média | Médio | Falha após atualizar | Versão fixa; atualizar em branch própria | Voltar à versão anterior |
-| R12 | Computador não rodar o Supabase local | Média | Baixo | Docker lento ou sem iniciar | Testar no início da etapa 3 | Usar um segundo projeto gratuito |
+| R12 | Computador não rodar o Supabase local | Ocorreu | Baixo | 8 GB de memória | Decisão 022: desenvolver sem Docker | Projeto gratuito de desenvolvimento e testes no GitHub |
 | R13 | Token lido por código malicioso na versão web | Baixa | Alto | Dependência suspeita ou script externo | Sem scripts de terceiros, CSP e token curto | Encerrar as sessões, remover a causa e publicar de novo |
 | R14 | Diferença entre a versão web e o Expo Go | Média | Médio | Tela que funciona em um e falha no outro | Conferir cada tela nos dois | Corrigir antes de seguir para outro módulo |
 

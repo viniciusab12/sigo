@@ -4,7 +4,7 @@
 
 Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos e propõe uma organização do tempo. Nenhuma mudança automática é feita sem aprovação do usuário.
 
-**Situação:** em planejamento. A estrutura do banco está escrita em SQL e testada localmente. A API e o app ainda não existem.
+**Situação:** em desenvolvimento. O banco está aplicado e testado em um projeto de desenvolvimento no Supabase. A API e o app ainda não existem.
 
 ## Tecnologias previstas
 

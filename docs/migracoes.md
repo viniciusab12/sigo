@@ -1,11 +1,11 @@
 # Estratégia de migração e dados fictícios do SIGO
 
-- Versão: 1.1
+- Versão: 1.2
 - Data: 29/12/2026
-- Estado: validado em 29/12/2026
+- Estado: atualizado na etapa 3; primeira aplicação feita no projeto de desenvolvimento
 - Caminho no repositório: `docs/migracoes.md`
 
-As migrações e os dados fictícios existem e foram testados fora do Supabase. O processo descrito aqui começa a ser usado na etapa 3.
+As migrações foram aplicadas no projeto de desenvolvimento em 29/12/2026. Os dados fictícios ainda não foram carregados nele. No Windows, os comandos começam com `npx.cmd`.
 
 ## 1. Princípios
 
@@ -19,13 +19,13 @@ As migrações e os dados fictícios existem e foram testados fora do Supabase. 
 
 | Passo | Onde | O que acontece |
 |---|---|---|
-| 1 | Computador | Criar o arquivo com `supabase migration new nome_da_mudanca` |
-| 2 | Computador | Recriar o banco local do zero, com os dados fictícios: `supabase db reset` |
-| 3 | Computador | Executar os testes |
+| 1 | Computador | Criar o arquivo com `npx.cmd supabase migration new nome_da_mudanca` |
+| 2 | Computador | Ver o que será aplicado no desenvolvimento: `npx.cmd supabase db push --remote --dry-run` |
+| 3 | Desenvolvimento | Aplicar com `npx.cmd supabase db push --remote` e conferir |
 | 4 | GitHub | Pull request; os testes rodam em um banco novo |
 | 5 | Computador | Fazer a cópia de segurança da produção |
-| 6 | Produção | Ver o que será aplicado: `supabase db push --dry-run` |
-| 7 | Produção | Aplicar: `supabase db push` |
+| 6 | Produção | Ligar a pasta ao projeto de produção com `supabase link` e ver o que será aplicado: `npx.cmd supabase db push --remote --dry-run` |
+| 7 | Produção | Aplicar: `npx.cmd supabase db push --remote`; depois, ligar a pasta de volta ao desenvolvimento |
 | 8 | Produção | Publicar a API; ela faz a checagem ao iniciar |
 
 O banco é atualizado antes da API. Por isso, a mudança precisa funcionar também com a versão anterior da API, por alguns minutos.
@@ -49,7 +49,9 @@ Tornar uma coluna obrigatória segue a mesma ideia: primeiro preencher os valore
 
 ## 5. Primeira aplicação no Supabase
 
-A ser feita na etapa 3:
+Feita no desenvolvimento em 29/12/2026, exceto a parte com login do item 8, que fica para a 3.4. Os itens 4 a 7 são executados por `supabase/configurar_api.py`, que só aceita um banco sem contas. Para isso, o certificado público do Supabase fica em `supabase/prod-ca-2021.crt`.
+
+A opção `--remote` é obrigatória: sem ela, a ferramenta procura um banco local. Antes de confirmar, confira o código do projeto que aparece na tela.
 
 1. Criar o projeto e anotar a versão do PostgreSQL. A mínima é a 15.
 2. Conferir que `pos` não está entre os esquemas expostos pela API.
@@ -76,4 +78,4 @@ As datas são calculadas a partir da próxima segunda-feira, para que o exemplo 
 
 **Proteção:** o arquivo se recusa a rodar se já existir qualquer conta no banco.
 
-**Limitação:** a conta de demonstração não tem senha, então ainda não permite login. Isso será resolvido na etapa 3, com o Supabase local.
+**Limitação:** a conta de demonstração não tem senha, então ainda não permite login. Isso será resolvido na tarefa 3.4.

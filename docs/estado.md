@@ -10,7 +10,9 @@ Este arquivo permite continuar o projeto em outra conversa. Atualize ao fim de c
 
 Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e propõe horários, sempre com aprovação do usuário. O MVP tem Agenda, Tarefas, Universidade, motor de planejamento e tela Hoje.
 
-**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está escrito em SQL e testado fora do Supabase. A API e o app ainda não existem.
+**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está aplicado e testado no Supabase, no projeto de desenvolvimento. A API e o app ainda não existem.
+
+**Repositório:** https://github.com/viniciusab12/sigo
 
 ## Fase 1
 
@@ -55,9 +57,19 @@ Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e prop
 
 Relatório: `etapas/etapa-2.pdf`.
 
+## Etapa 3
+
+| Tarefa | Situação |
+|---|---|
+| 3.1 Ferramentas e repositório | Concluída |
+| 3.2 Banco no Supabase | Concluída |
+| 3.3 a 3.8 | Planejadas |
+
+Projeto de desenvolvimento no Supabase: organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
+
 ## Próximo passo
 
-Tarefa 3.1 de `etapa-3.md`: instalar as ferramentas no Windows e publicar o repositório.
+Tarefa 3.3 de `etapa-3.md`: a base da API.
 
 ## Pendências
 
@@ -65,7 +77,7 @@ Tarefa 3.1 de `etapa-3.md`: instalar as ferramentas no Windows e publicar o repo
 |---|---|
 | Horas disponíveis por semana | Antes da etapa 4, para decidir sobre TAR-4, UNI-5 e aprovação item por item |
 | Versão do SDK mostrada pelo Expo Go no iPhone | Tarefa 3.4 |
-| Computador roda Docker Desktop? | Etapa 3 |
+| Onde ficam os dados reais sem um terceiro projeto gratuito (decisão 022) | Tarefa 3.6 |
 | Provedor da API (Render é a proposta) | Etapa 3 |
 | Base de cálculo dos 75% de frequência | Etapa 5 |
 | Armazenamento e ferramenta de cifra do backup | Etapa 3 |
@@ -78,6 +90,8 @@ Tarefa 3.1 de `etapa-3.md`: instalar as ferramentas no Windows e publicar o repo
 - Entregar arquivos completos, com caminho, comandos e forma de testar.
 - Diferenciar planejado, em desenvolvimento, implementado, testado e validado.
 - Mudança de escopo ou decisão deve ser registrada.
+- Tudo precisa ser gratuito. Se algo exigir pagamento ou cartão, avisar antes e propor outra opção.
+- Senhas e chaves nunca são pedidas nem enviadas na conversa.
 - Ao fim de cada etapa, gerar um relatório em PDF que explique cada parte, em `docs/etapas/`.
 - Nos relatórios em PDF: uma só fonte no texto, sem fonte de código, sem citações numeradas e sem marcas de texto de IA.
 
