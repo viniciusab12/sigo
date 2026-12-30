@@ -13,6 +13,7 @@ Estes arquivos criam a estrutura do banco e a proteção dos dados. Foram aplica
 | `migrations/..._blocks_events.sql` | `planned_blocks`, `events`, `event_exceptions` |
 | `migrations/..._proposals.sql` | `proposals`, `proposal_items` |
 | `migrations/..._roles_policies.sql` | Papéis, privilégios e políticas RLS |
+| `migrations/..._protect_history.sql` | Proteção do histórico e limites de tempo da API |
 | `seed.sql` | Dados fictícios |
 | `copia.py` | Cópia de segurança cifrada, ensaio e restauração |
 | `checks/api_automatica.py` | Confere, com login, que a API automática do Supabase não alcança os dados |
@@ -37,6 +38,7 @@ O processo completo está em `docs/migracoes.md`.
 |---|---|
 | `estrutura.sql` | Restrições, ligações e exclusões |
 | `isolamento.sql` | Acesso entre usuários em todas as tabelas |
+| `historico.sql` | Tentativas de reescrever propostas decididas e blocos realizados |
 | `falsificacao.sql` | Tentativas de se passar por outro usuário com SQL livre |
 | `conexao.py` | Conexões reais, pedidos simultâneos e checagem ao iniciar |
 | `dados_ficticios.sql` | Coerência dos dados de `seed.sql` |

@@ -37,6 +37,7 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 - [Etapa 3](docs/etapa-3.md)
 - [Dependências entre tarefas](docs/dependencias.md)
 - [Revisão da etapa 2](docs/revisao-etapa-2.md)
+- [Revisão da etapa 3](docs/revisao-etapa-3.md)
 - [Decisões](docs/decisoes/README.md)
 - [Verificações automáticas](docs/verificacoes.md)
 - [Publicação](docs/publicacao.md)

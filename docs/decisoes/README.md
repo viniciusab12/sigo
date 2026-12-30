@@ -28,6 +28,7 @@ Cada arquivo guarda uma decisão, o motivo e o que ela custa.
 | [022](022-desenvolvimento-sem-docker.md) | Desenvolvimento em um projeto gratuito, sem Docker | Aceita |
 | [023](023-dados-reais-no-mesmo-projeto.md) | Os dados reais ficam no projeto que já existe | Aceita |
 | [024](024-copia-em-python.md) | Cópia de segurança feita por um script próprio | Aceita |
+| [025](025-historico-sem-atalhos.md) | O banco protege o histórico em todos os caminhos | Aceita |
 
 ## Como usar
 
