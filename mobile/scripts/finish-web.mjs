@@ -35,5 +35,10 @@ const policy = [
 
 const page = readFileSync(PAGE, 'utf8');
 if (!page.includes(MARK)) throw new Error(`Marca ${MARK} não encontrada em ${PAGE}`);
+// A política bloqueia código escrito dentro da página. Se uma versão nova do Expo passar a usar isso,
+// a montagem para aqui, em vez de publicar uma tela em branco.
+for (const [tag] of page.matchAll(/<script\b[^>]*>/gi)) {
+  if (!/\ssrc="\/(?!\/)/i.test(tag)) throw new Error(`A política de segurança bloquearia este código: ${tag}`);
+}
 writeFileSync(PAGE, page.replace(MARK, `<meta http-equiv="Content-Security-Policy" content="${policy}" />`));
 console.log(`Versão web pronta em dist. API: ${api}`);

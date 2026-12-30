@@ -29,11 +29,13 @@ Na pasta `mobile`:
 npm.cmd run publish:web
 ```
 
-O comando monta a versão web, acrescenta a política de segurança e envia. O endereço da API fica em `mobile/.env.production`.
+O comando confere se o código é o da `main` do GitHub, monta a versão web, acrescenta a política de segurança e envia. Se houver mudança na pasta `mobile` que não passou pelo GitHub, ele para sem publicar. O endereço da API fica em `mobile/.env.production`.
 
 ### Política de segurança da página
 
 `scripts/finish-web.mjs` grava na página uma lista do que ela pode fazer: carregar código só do próprio endereço e conversar só com a API e o Supabase. Em teste no navegador, foram bloqueados o envio do token para outro endereço, um script injetado e uma imagem externa.
+
+A montagem também para se a página tiver código que a política bloquearia. Sem isso, uma atualização do Expo poderia publicar uma tela em branco. O GitHub executa a mesma montagem em cada pull request.
 
 **Limitação:** a política fica dentro da página, e não em um cabeçalho do servidor. Por isso, ela não impede que outro site exiba o SIGO dentro de uma moldura.
 

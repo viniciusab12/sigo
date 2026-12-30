@@ -11,7 +11,7 @@ O GitHub executa estas verificações em cada pull request e em cada mudança na
 | Verificação | O que faz |
 |---|---|
 | Banco e API | Cria um PostgreSQL 17 temporário, aplica as migrações e executa os testes do banco e da API |
-| App | Confere as regras de código e os tipos, executa os testes e monta a versão web |
+| App | Confere as regras de código e os tipos, executa os testes e monta a versão web com a política de segurança da página |
 | Busca por segredos | Procura senhas e chaves em todo o histórico, com o gitleaks |
 
 O repositório é público, e por isso a execução é gratuita.
