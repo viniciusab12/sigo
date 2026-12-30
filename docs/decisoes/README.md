@@ -31,6 +31,7 @@ Cada arquivo guarda uma decisão, o motivo e o que ela custa.
 | [025](025-historico-sem-atalhos.md) | O banco protege o histórico em todos os caminhos | Aceita |
 | [026](026-publicacao-manual-do-app.md) | O app é publicado por um comando, só a partir da `main` | Aceita |
 | [027](027-sessao-no-navegador.md) | Na web, a sessão fica no armazenamento do navegador | Aceita |
+| [028](028-link-de-recuperacao.md) | O link de recuperação de senha funciona em qualquer navegador | Aceita |
 
 ## Como usar
 

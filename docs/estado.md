@@ -10,7 +10,7 @@ Este arquivo permite continuar o projeto em outra conversa. Atualize ao fim de c
 
 Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e propõe horários, sempre com aprovação do usuário. O MVP tem Agenda, Tarefas, Universidade, motor de planejamento e tela Hoje.
 
-**Etapa atual:** 3 concluída e revisada; a 4 aguarda aprovação do autor. O banco está aplicado e testado no Supabase. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
+**Etapa atual:** 4, em andamento. A 3 foi validada pelo autor em 30/12/2026. O banco está aplicado e testado no Supabase. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
 
 **Repositório:** https://github.com/viniciusab12/sigo
 
@@ -39,7 +39,7 @@ Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e prop
 | 1 | Arquitetura e decisões | Concluída, versão 1.1; relatório em `etapas/etapa-1.pdf` |
 | 2 | Banco do MVP e RLS | Concluída, versão 1.2; relatório em `etapas/etapa-2.pdf` |
 | 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Concluída e revisada, versão 1.2; relatório em `etapas/etapa-3.pdf` |
-| 4 | Agenda, Tarefas e tela Hoje | Planejada |
+| 4 | Agenda, Tarefas e tela Hoje | Em andamento |
 | 5 | Universidade | Planejada |
 | 6 | Motor e propostas | Planejada |
 | - | Fim do MVP: duas semanas de uso real | Planejada |
@@ -72,18 +72,18 @@ Relatório: `etapas/etapa-2.pdf`.
 | 3.5 Verificações automáticas | Concluída |
 | 3.6 Publicação | Concluída |
 | 3.7 Cópia de segurança | Concluída; primeira cópia real restaurada em ensaio |
-| 3.8 Relatório | Versão 1.2 entregue; aguarda validação |
+| 3.8 Relatório | Versão 1.2 validada em 30/12/2026 |
 | Revisão técnica | Seis blocos e um complemento de registros concluídos; `revisao-etapa-3.md` |
 
 Projeto no Supabase, usado também para os dados reais (decisão 023): organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. Oito migrações aplicadas; a última foi `20261229230000_protect_history.sql`, em 29/12/2026. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Validar o relatório da etapa 3, versão 1.2. Depois, com aprovação do autor, começar a etapa 4 nesta ordem:
+Testar a tarefa 4.1 no iPhone. A ordem da etapa 4 é esta:
 
 | Tarefa | Entrega |
 |---|---|
-| 4.1 | Recuperação de senha (CON-2) |
+| 4.1 | Recuperação de senha (CON-2): implementada, aguarda teste no iPhone |
 | 4.2 | Tarefas |
 | 4.3 | Agenda, com repetição e fuso |
 | 4.4 | Tela Hoje com conteúdo |

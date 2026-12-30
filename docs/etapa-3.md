@@ -1,7 +1,7 @@
 # Etapa 3: ambiente e primeiro caminho completo
 
 - Data: 29/12/2026, com nota de 30/12/2026
-- Estado: concluída e revisada; relatório 1.2 aguarda validação
+- Estado: concluída, revisada e validada em 30/12/2026
 - Caminho no repositório: `docs/etapa-3.md`
 
 **Nota de 30/12/2026:** este documento registra o que foi feito em 29/12/2026, com os números daquele dia. A revisão técnica mudou parte disso. Os números atuais estão em `revisao-etapa-3.md` e no relatório, versão 1.2.
