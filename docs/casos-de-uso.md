@@ -6,7 +6,7 @@
 - Caminho no repositório: `docs/casos-de-uso.md`
 - Depende de: `docs/escopo.md` 0.3 e `docs/requisitos.md` 0.2
 
-Tudo neste documento está **planejado**. Nada foi implementado.
+**Situação em 30/12/2026:** nenhum destes casos está completo no app. Existem o login e a leitura do perfil. O restante está planejado.
 
 ## Regras válidas para todos os casos
 

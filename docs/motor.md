@@ -6,7 +6,7 @@
 - Caminho no repositório: `docs/motor.md`
 - Depende de: `docs/requisitos.md` 0.3 e `docs/casos-de-uso.md` 0.1
 
-Tudo neste documento está **planejado**. Nada foi implementado. O exemplo da seção 7 foi conferido com um rascunho de simulação, que não faz parte do produto.
+Tudo neste documento está **planejado**. O motor começa na etapa 6. O exemplo da seção 7 foi conferido com um rascunho de simulação, que não faz parte do produto.
 
 ## 1. O que o motor faz
 

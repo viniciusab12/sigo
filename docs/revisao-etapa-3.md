@@ -1,7 +1,7 @@
 # Revisão técnica da Etapa 3
 
-- Data: 29/12/2026
-- Estado: em andamento. Blocos 1 a 4 validados; bloco 5 implementado e testado localmente
+- Data: 29 e 30/12/2026
+- Estado: concluída em 30/12/2026. Blocos 1 a 5 validados; o bloco 6 aguarda publicação
 - Base: commit `4656154`
 - Caminho no repositório: `docs/revisao-etapa-3.md`
 
@@ -17,10 +17,11 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 | 6 | `config.jsonc` difere da configuração real do Supabase | Médio | 3 | Publicado |
 | 7 | Bibliotecas indiretas da API e `eas-cli` sem versão fixa | Médio | 3 | Publicado |
 | 8 | Uma cópia antiga não restaura depois de uma migração que cria tabela | Médio | 4 | Validado com a cópia real |
-| 9 | Na web, o texto não acompanha a fonte do aparelho, e a borda dos campos tem pouco contraste | Médio | 5 | Implementado, testado localmente |
+| 9 | Na web, o texto não acompanha a fonte do aparelho, e a borda dos campos tem pouco contraste | Médio | 5 | Validado no iPhone |
 | 10 | Banco indisponível gera erro 500 genérico | Baixo | 2 | Publicado |
 | 11 | `configurar_api.py` apaga `ALLOWED_ORIGINS` | Baixo | 3 | Publicado |
-| 12 | Documentos com situação desatualizada | Baixo | 6 | Pendente |
+| 12 | Documentos com situação desatualizada | Baixo | 6 | Corrigido |
+| 13 | Depois de publicar, o navegador podia mostrar a versão antiga por até uma hora | Médio | 6 | Implementado, testado localmente |
 
 ## Bloco 1: histórico, limites e checagem
 
@@ -145,3 +146,36 @@ A diferença entre as medianas é de 18 ms. Quase todo o tempo é a distância e
 - o ajuste do iPhone só pode ser conferido no próprio iPhone;
 - depois de mudar o tamanho em Ajustes, pode ser preciso recarregar o app;
 - leitor de tela, teclado do iPhone e zoom seguem no roteiro manual, ainda não executado.
+
+**Conferido no ambiente real, em 30/12/2026 (commit `5ae8808`):** com a fonte do iPhone no maior tamanho comum, a tela de login cresceu sem corte, e o contorno novo apareceu. O primeiro teste mostrou a versão antiga, o que revelou o problema 13.
+
+## Bloco 6: atualização do app, documentos e parecer
+
+**Problema 13, encontrado no uso:** depois da publicação, o iPhone continuou com a versão anterior. A hospedagem da Expo deixa o navegador reaproveitar os arquivos por 3.600 segundos. Uma correção de segurança poderia levar uma hora para chegar.
+
+**O que mudou:** ao abrir, o app pede a página de novo e se recarrega uma vez se o código mudou. O cabeçalho oficial do Expo Router foi testado e não gera nada no modo de página única que o SIGO usa.
+
+**Testes, em 30/12/2026, no Chrome, com um servidor que imita a hospedagem:** sem a mudança, a versão antiga continuou aparecendo sem nenhum pedido ao servidor; com ela, a nova apareceu na primeira abertura. Com o servidor fora do ar, o app abriu normalmente. Quando a página nunca bate com o código, ele recarrega uma vez e para.
+
+**Limitações:** a mudança só vale a partir da versão que a contém, então a próxima atualização ainda pode demorar. O comportamento no Safari precisa ser visto na publicação seguinte. Não há teste automático no GitHub para isso.
+
+**Documentos:** decisões 026 e 027, situação atualizada em seis documentos, riscos R15 e R16, e relatório da etapa 3 na versão 1.1, com a 1.0 mantida.
+
+## O que a etapa 4 precisa respeitar
+
+1. Ao aprovar uma proposta, a API registra a resposta de cada item antes de mudar a situação da proposta (decisão 025).
+2. O app cria o identificador de cada registro novo. É o que impede duplicação quando uma gravação responde 503.
+3. Uma tela, uma resposta: a rede custa cerca de 170 ms por pedido, e o banco, menos de 20 ms.
+4. A API muda antes do app. Cada mudança de rota precisa funcionar com o app anterior.
+5. Tabela nova entra em `tests/isolamento.sql` e em `tests/massa.sql`.
+6. Ciclos indiretos entre tarefas e conversão entre hora local e UTC são conferidos na API, porque o banco não os impede.
+
+## Parecer
+
+**A etapa 3 está pronta, e a etapa 4 pode começar quando o autor aprovar.** Nenhum problema crítico foi encontrado, e os 13 encontrados foram corrigidos. O isolamento entre usuários foi testado por tabela, com volume e no Supabase.
+
+Dois cuidados:
+- a recuperação de senha deve ser a primeira tarefa. Até ela ficar pronta, o SIGO não é adequado para o uso diário;
+- dados reais podem entrar, com cópia semanal e antes de cada migração.
+
+**Riscos que continuam:** um só banco para desenvolvimento e uso real; restauração nunca feita em um projeto novo do Supabase; roteiro de acessibilidade quase todo por executar; tokens legíveis por código malicioso na web; e um app que pode ser exibido dentro de outro site.

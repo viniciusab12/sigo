@@ -5,7 +5,7 @@
 - Estado: validado em 29/12/2026
 - Caminho no repositório: `docs/escopo.md`
 
-Tudo neste documento está **planejado**. Nada foi implementado.
+**Situação em 30/12/2026:** login, leitura do perfil e publicação estão prontos. Os módulos do MVP estão planejados. O andamento está em `estado.md`.
 
 ## 1. Problema
 

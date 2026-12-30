@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Loading, Screen } from '@/components/ui';
 import { SessionProvider, useSession } from '@/features/auth/session';
 import { ApiError } from '@/lib/api';
+import { openLatestVersion } from '@/lib/latest-version';
 
 const MINUTE = 60_000;
 
@@ -24,6 +25,9 @@ function createQueryClient() {
 
 export default function RootLayout() {
   const [queryClient] = useState(createQueryClient);
+  useEffect(() => {
+    void openLatestVersion();
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <SessionProvider>

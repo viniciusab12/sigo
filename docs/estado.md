@@ -10,7 +10,7 @@ Este arquivo permite continuar o projeto em outra conversa. Atualize ao fim de c
 
 Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e propõe horários, sempre com aprovação do usuário. O MVP tem Agenda, Tarefas, Universidade, motor de planejamento e tela Hoje.
 
-**Etapa atual:** 3, ambiente e primeiro caminho completo. O banco está aplicado e testado no Supabase, no projeto de desenvolvimento. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
+**Etapa atual:** 3 concluída e revisada; a 4 aguarda aprovação do autor. O banco está aplicado e testado no Supabase. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
 
 **Repositório:** https://github.com/viniciusab12/sigo
 
@@ -38,7 +38,7 @@ Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e prop
 |---|---|---|
 | 1 | Arquitetura e decisões | Concluída, versão 1.1; relatório em `etapas/etapa-1.pdf` |
 | 2 | Banco do MVP e RLS | Concluída, versão 1.2; relatório em `etapas/etapa-2.pdf` |
-| 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Concluída, aguarda validação; relatório em `etapas/etapa-3.pdf` |
+| 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Concluída e revisada, versão 1.1; relatório em `etapas/etapa-3.pdf` |
 | 4 | Agenda, Tarefas e tela Hoje | Planejada |
 | 5 | Universidade | Planejada |
 | 6 | Motor e propostas | Planejada |
@@ -72,23 +72,35 @@ Relatório: `etapas/etapa-2.pdf`.
 | 3.5 Verificações automáticas | Concluída |
 | 3.6 Publicação | Concluída |
 | 3.7 Cópia de segurança | Concluída; primeira cópia real restaurada em ensaio |
-| 3.8 Relatório | Entregue; aguarda validação |
+| 3.8 Relatório | Versão 1.1 entregue; aguarda validação |
+| Revisão técnica | Seis blocos concluídos; `revisao-etapa-3.md` |
 
 Projeto no Supabase, usado também para os dados reais (decisão 023): organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. Oito migrações aplicadas; a última foi `20261229230000_protect_history.sql`, em 29/12/2026. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Terminar a revisão técnica da etapa 3, em seis blocos, descrita em `revisao-etapa-3.md`. Depois, validar o relatório da etapa 3 e começar a etapa 4: agenda, tarefas e tela Hoje. Antes, definir as horas disponíveis por semana.
+Validar o relatório da etapa 3, versão 1.1. Depois, com aprovação do autor, começar a etapa 4 nesta ordem:
+
+| Tarefa | Entrega |
+|---|---|
+| 4.1 | Recuperação de senha (CON-2) |
+| 4.2 | Tarefas |
+| 4.3 | Agenda, com repetição e fuso |
+| 4.4 | Tela Hoje com conteúdo |
+| 4.5 | Consulta sem internet (GER-2) |
+| 4.6 | Relatório |
+
+O que a etapa 4 precisa respeitar está em `revisao-etapa-3.md`, no final.
 
 ## Pendências
 
 | Pendência | Necessária em |
 |---|---|
-| Horas disponíveis por semana | Antes da etapa 4, para decidir sobre TAR-4, UNI-5 e aprovação item por item |
-| Recuperação de senha (CON-2) | Antes do uso real |
-| Cópia dos dados no aparelho para consulta sem internet (GER-2) | Etapa 4 |
-| Base de cálculo dos 75% de frequência | Etapa 5 |
-| Licença do código | Antes da publicação |
+| Horas disponíveis por semana | Começo da etapa 4, para decidir sobre TAR-4, UNI-5 e aprovação item por item |
+| Recuperação de senha (CON-2) | Tarefa 4.1, antes do uso diário |
+| Roteiro manual de acessibilidade, partes 2 a 5 | Durante a etapa 4 |
+| Base de cálculo dos 75% de frequência | Etapa 5, com a coordenação do curso |
+| Licença do código | Antes da divulgação |
 
 ## Regras de trabalho
 

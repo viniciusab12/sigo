@@ -14,7 +14,8 @@ Um só código para o navegador e para o iPhone. O login fala com o Supabase. Os
 | `src/components/ui.tsx` | Botão, campo, texto e estrutura das telas |
 | `src/lib/` | Configuração, cliente da API, sessão protegida e datas |
 | `src/lib/api-types.ts` | Tipos gerados a partir da API; não editar à mão |
-| `src/theme/` | Cores e espaços, claro e escuro |
+| `src/lib/latest-version.ts` | Na web, abre a versão publicada mais nova |
+| `src/theme/` | Cores, espaços e tamanhos de texto, claro e escuro |
 
 ## Uso, dentro da pasta `mobile`
 
