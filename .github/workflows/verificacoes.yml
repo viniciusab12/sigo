@@ -83,7 +83,7 @@ jobs:
       - name: Testes
         run: npm test
       - name: Montar a versão web
-        run: npx expo export --platform web
+        run: npm run build:web
         env:
           EXPO_PUBLIC_SUPABASE_URL: https://exemplo.supabase.co
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_teste

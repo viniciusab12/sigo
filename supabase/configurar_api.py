@@ -48,6 +48,15 @@ def destino():
     return {**dados, "sslmode": "verify-full", "sslrootcert": str(CERTIFICADO)}, "." + url["user"].split(".", 1)[1]
 
 
+def linhas_mantidas():
+    """O que não é gerado aqui, como ALLOWED_ORIGINS, continua no arquivo quando os segredos são trocados."""
+    if not ENV.exists():
+        return []
+    geradas = ("DB_HOST", "DB_PORT", "DB_NAME", "DB_USER", "DB_PASSWORD", "CONTEXT_KEY", "SUPABASE_URL")
+    linhas = [linha.strip() for linha in le(ENV).splitlines()]
+    return [x for x in linhas if "=" in x and not x.startswith("#") and x.split("=")[0].strip() not in geradas]
+
+
 def grava_segredos(admin, base, sufixo):
     """A senha vai ao banco já cifrada. O arquivo só fica pronto se o banco aceitar tudo."""
     senha, chave = secrets.token_urlsafe(36), secrets.token_bytes(32)
@@ -58,7 +67,8 @@ def grava_segredos(admin, base, sufixo):
         "# Segredos da API no ambiente de desenvolvimento. Não versionar nem compartilhar.\n"
         f"DB_HOST={base['host']}\nDB_PORT={base['port']}\nDB_NAME={base['dbname']}\n"
         f"DB_USER=pos_api{sufixo}\nDB_PASSWORD={senha}\nCONTEXT_KEY={chave.hex()}\n"
-        f"SUPABASE_URL=https://{sufixo.lstrip('.') or 'local'}.supabase.co\n",
+        f"SUPABASE_URL=https://{sufixo.lstrip('.') or 'local'}.supabase.co\n"
+        + "".join(f"{linha}\n" for linha in linhas_mantidas()),
         encoding="utf-8",
     )
     try:

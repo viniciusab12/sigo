@@ -1,7 +1,7 @@
 # Revisão técnica da Etapa 3
 
 - Data: 29/12/2026
-- Estado: em andamento. Bloco 1 validado; bloco 2 implementado e testado localmente
+- Estado: em andamento. Blocos 1 e 2 validados; bloco 3 implementado e testado localmente
 - Base: commit `4656154`
 - Caminho no repositório: `docs/revisao-etapa-3.md`
 
@@ -10,16 +10,16 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 | Nº | Problema | Gravidade | Bloco | Situação |
 |---|---|---|---|---|
 | 1 | O histórico de propostas e blocos podia ser reescrito | Alto | 1 | Aplicado no Supabase e publicado |
-| 2 | Uma falha passageira tira a pessoa da conta | Médio | 2 | Implementado, testado localmente |
+| 2 | Uma falha passageira tira a pessoa da conta | Médio | 2 | Publicado |
 | 3 | A checagem ao iniciar não via política aberta nem acesso dado a outro papel | Médio | 1 | Aplicado no Supabase e publicado |
 | 4 | Consultas sem limite de tempo | Médio | 1 | Aplicado no Supabase e publicado |
-| 5 | A política da página não é testada no GitHub, e o app pode ser publicado de código não aprovado | Médio | 3 | Pendente |
-| 6 | `config.jsonc` difere da configuração real do Supabase | Médio | 3 | Pendente |
-| 7 | Bibliotecas indiretas da API e `eas-cli` sem versão fixa | Médio | 3 | Pendente |
+| 5 | A política da página não é testada no GitHub, e o app pode ser publicado de código não aprovado | Médio | 3 | Implementado, testado localmente |
+| 6 | `config.jsonc` difere da configuração real do Supabase | Médio | 3 | Implementado, testado localmente |
+| 7 | Bibliotecas indiretas da API e `eas-cli` sem versão fixa | Médio | 3 | Implementado, testado localmente |
 | 8 | Uma cópia antiga não restaura depois de uma migração que cria tabela | Médio | 4 | Pendente |
 | 9 | Na web, o texto não acompanha a fonte do aparelho, e a borda dos campos tem pouco contraste | Médio | 5 | Pendente |
-| 10 | Banco indisponível gera erro 500 genérico | Baixo | 2 | Implementado, testado localmente |
-| 11 | `configurar_api.py` apaga `ALLOWED_ORIGINS` | Baixo | 3 | Pendente |
+| 10 | Banco indisponível gera erro 500 genérico | Baixo | 2 | Publicado |
+| 11 | `configurar_api.py` apaga `ALLOWED_ORIGINS` | Baixo | 3 | Implementado, testado localmente |
 | 12 | Documentos com situação desatualizada | Baixo | 6 | Pendente |
 
 ## Bloco 1: histórico, limites e checagem
@@ -66,4 +66,28 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 - se o token já venceu e o Supabase responde 429 (muitos pedidos), a própria biblioteca apaga a sessão, antes do código do app. É raro com um usuário e não foi contornado;
 - sem internet, a biblioteca insiste por cerca de 25 segundos antes de desistir da renovação;
 - se a conexão cair no instante da confirmação de uma gravação, a API responde 503 sem saber se o dado foi gravado. Na etapa 4, o identificador criado pelo app é o que impede a duplicação ao repetir;
-- nada disso foi testado ainda no ambiente publicado.
+- as falhas foram simuladas em testes. No ambiente publicado, foi conferido que o código novo está no ar e que a sessão continuou depois da atualização e de uma recarga (30/12/2026, commit `f3de94d`).
+
+## Bloco 3: publicação e configuração
+
+| Problema | O que mudou |
+|---|---|
+| O app podia ser publicado com código que não passou pelo GitHub | `publish:web` começa por `mobile/scripts/check-publish.mjs`, que exige o mesmo commit da `main` e nenhuma mudança na pasta `mobile` |
+| O GitHub não montava a página com a política de segurança | A verificação passa a usar `npm run build:web`, e a montagem para se houver código que a política bloquearia |
+| `config.jsonc` descrevia um login mais aberto que o desejado | Cadastro desligado, e-mail confirmado, senha de 8 caracteres e endereços reais. Um aviso no topo diz que o arquivo não é aplicado sozinho |
+| Bibliotecas indiretas da API sem versão fixa | Os `.txt` são gerados dos `.in` e fixam todas. `eas-cli` ficou na versão 28.5.0 |
+| Trocar os segredos apagava `ALLOWED_ORIGINS` | `configurar_api.py` mantém as linhas que não foi ele que gerou |
+
+**Evidência do problema das versões:** no mesmo dia, o ambiente de teste da revisão tinha `anyio` 4.16.0, e uma instalação nova já trazia 4.17.0.
+
+**Testes, em 30/12/2026:**
+- a trava aceitou a `main` limpa e recusou arquivo novo, branch, commit local, cópia atrasada e falta de rede;
+- a montagem recusou quatro formas de código que a política bloquearia;
+- os 62 testes da API passaram em um ambiente novo, só com as versões fixadas;
+- a troca de segredos, em banco temporário, apagava `ALLOWED_ORIGINS` antes e passou a manter.
+
+**Limitações:**
+- a configuração real do login só aparece no painel e é conferida à mão;
+- o bloqueio da política no navegador foi testado na etapa 3 e não é repetido no GitHub. O que se repete é a montagem;
+- os arquivos `.txt` fixam a versão, sem conferir a soma de cada pacote;
+- `mobile/.env` e `mobile/.env.production` não ficam no repositório. São valores públicos, mas precisam ser refeitos em um computador novo. Entra no plano de recuperação do bloco 4.

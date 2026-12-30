@@ -20,7 +20,7 @@ Estes arquivos criam a estrutura do banco e a proteção dos dados. Foram aplica
 | `checks/verificar_papel.sql` | Consulta que a API fará ao iniciar |
 | `configurar_api.py` | Cria o `api/.env` com a senha da API e a chave, e testa a segurança no projeto de desenvolvimento |
 | `prod-ca-2021.crt` | Certificado público do Supabase, usado para confirmar o servidor |
-| `config.jsonc` | Configuração da ferramenta do Supabase |
+| `config.jsonc` | Registro da configuração do projeto. Vale o que está no painel; não usar `supabase config push` |
 | `tests/executar.sh` | Executa todos os testes em um banco temporário |
 
 ## Regras

@@ -39,7 +39,7 @@
     "typecheck": "tsc --noEmit",
     "types": "npx --yes openapi-typescript@7.13.0 ../api/openapi.json -o src/lib/api-types.ts",
     "build:web": "expo export --platform web --clear && node scripts/finish-web.mjs",
-    "publish:web": "npm run build:web && npx --yes eas-cli@latest deploy --prod"
+    "publish:web": "node scripts/check-publish.mjs && npm run build:web && npx --yes eas-cli@28.5.0 deploy --prod"
   },
   "private": true
 }
