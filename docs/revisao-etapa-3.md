@@ -1,7 +1,7 @@
 # Revisão técnica da Etapa 3
 
 - Data: 29 e 30/12/2026
-- Estado: concluída em 30/12/2026. Blocos 1 a 5 validados; o bloco 6 aguarda publicação
+- Estado: concluída em 30/12/2026, com um complemento de registros no mesmo dia
 - Base: commit `4656154`
 - Caminho no repositório: `docs/revisao-etapa-3.md`
 
@@ -112,7 +112,7 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 **Limitações:**
 - a restauração em um projeto novo do Supabase continua sem teste, por falta de vaga gratuita;
 - não há caminho testado para recuperar a senha da conta do SIGO. É a primeira tarefa da etapa 4;
-- a medição foi uma só, com um usuário, de uma rede doméstica e com o banco quase vazio. Ela não diz como a API se comporta com muitos dados ou com vários pedidos ao mesmo tempo.
+- as medições foram duas, com um usuário, de uma rede doméstica e com o banco quase vazio. Elas não dizem como a API se comporta com muitos dados ou com vários pedidos ao mesmo tempo.
 
 **Conferido com dados e serviços reais, em 30/12/2026:** a primeira cópia real, feita com sete migrações, voltou no Windows, com a oitava aplicada sobre os dados.
 
@@ -160,6 +160,77 @@ A diferença entre as medianas é de 18 ms. Quase todo o tempo é a distância e
 **Limitações:** a mudança só vale a partir da versão que a contém, então a próxima atualização ainda pode demorar. O comportamento no Safari precisa ser visto na publicação seguinte. Não há teste automático no GitHub para isso.
 
 **Documentos:** decisões 026 e 027, situação atualizada em seis documentos, riscos R15 e R16, e relatório da etapa 3 na versão 1.1, com a 1.0 mantida.
+
+## Complemento: o que faltava registrar
+
+Uma segunda leitura do pedido de revisão, em 30/12/2026, encontrou análises feitas e não escritas. A única mudança em código foi no script de medição, que passou a mostrar também a média e o percentil 99. A API e o app não mudaram.
+
+### Autenticação
+
+A avaliação está em `seguranca-autenticacao.md`: tentativas de senha, cadastros, enumeração, limites, cancelamento de sessão e CORS. Nenhuma situação pede mudança enquanto houver um usuário e o cadastro estiver desligado.
+
+### Tempo de resposta sem a rede
+
+Medido em 30/12/2026, com a API e um PostgreSQL 17.12 na mesma máquina de teste, em milissegundos:
+
+| Medida | Média | p50 | p95 | p99 | Falhas |
+|---|---|---|---|---|---|
+| `/health`, 50 pedidos espaçados | 2 | 2 | 3 | 5 | 0 |
+| `/v1/profile`, 50 pedidos espaçados | 7 | 7 | 8 | 9 | 0 |
+| `/v1/profile`, 400 pedidos, 1 por vez | 3 | 3 | 4 | 5 | 0 |
+| `/v1/profile`, 400 pedidos, 5 ao mesmo tempo | 15 | 15 | 21 | 27 | 0 |
+| `/v1/profile`, 400 pedidos, 20 ao mesmo tempo | 58 | 57 | 98 | 136 | 0 |
+
+O percentil 99 é o tempo que 99 de cada 100 pedidos não ultrapassam. Com 50 pedidos, ele quase coincide com o pior.
+
+As duas primeiras linhas usam o mesmo roteiro da API publicada. A repetição anterior a elas teve um pedido de 170 ms em `/v1/profile`, nos primeiros usos da API recém-ligada. Na API publicada, a mediana dessa rota foi de 184 ms nas duas medições, contra 7 ms aqui. A diferença vem da distância, da rede e do servidor gratuito, que é mais lento que a máquina de teste.
+
+O teste com pedidos simultâneos foi feito só em ambiente local, para não forçar os serviços gratuitos.
+
+### Segunda medição da API publicada
+
+Feita do computador do autor, em 30/12/2026, às 15h17, no commit `2050d5f`, em milissegundos:
+
+| Rota | Média | p50 | p95 | p99 | Pior | Falhas |
+|---|---|---|---|---|---|---|
+| `/health` | 191 | 167 | 259 | 601 | 604 | 0 de 50 |
+| `/v1/profile` | 205 | 184 | 208 | 676 | 719 | 0 de 50 |
+
+As medianas repetem as da primeira medição, com diferença de até 1 ms, e o RNF-4 continua atendido.
+
+**Retomada depois da suspensão:** o primeiro pedido, depois de cerca de 20 minutos sem uso, levou 27,3 segundos. É uma medição só. O Render informa cerca de um minuto, e o app continua esperando até 90 segundos.
+
+### Bibliotecas e permissões do GitHub
+
+Busca por falhas conhecidas, em 30/12/2026:
+
+| Parte | Resultado |
+|---|---|
+| API | Nenhuma |
+| App, bibliotecas de uso | 3 avisos moderados, todos na mesma cadeia: `expo`, `@expo/fingerprint` e `minimatch` |
+| App, contando as de teste | 15 avisos: 11 moderados e 4 altos |
+
+- Os 3 avisos moderados estão em uma ferramenta usada para montar o app, e não na página que o usuário abre.
+- Os 4 altos vêm de `parse5`, usado pelo simulador de navegador dos testes. Ele só lê páginas do próprio projeto.
+- A correção automática foi testada em uma cópia e não eliminou nenhum aviso. Forçá-la trocaria versões do Expo e dos testes. A decisão é esperar a atualização do Expo e repetir a busca no começo de cada etapa.
+- As verificações do GitHub têm só permissão de leitura do repositório, não usam nenhum segredo real e fixam as ações pelo código do commit.
+
+### Pendências trazidas da etapa 2
+
+| Item | Classificação | Situação |
+|---|---|---|
+| Exclusão lógica | Resolvido | Decisão 020 |
+| Validação do fuso | Resolvido | O banco recusa fuso inexistente |
+| Isolamento com pedidos simultâneos | Resolvido | Testado com conexões reais |
+| Histórico e itens de propostas | Resolvido | Bloco 1 desta revisão |
+| Conteúdo em JSON das propostas | Parcial | O formato é validado, mas não tem número de versão. Rever na etapa 6 |
+| Ciclos em dependências simultâneas | Etapa 4 ou depois | Procedimento em `dependencias.md`; só é necessário com TAR-4 |
+| Conversão entre hora local e UTC | Etapa 4 | Tarefa 4.3 |
+| Base dos 75% de frequência | Depende da coordenação do curso | Etapa 5 |
+
+### Preparação da etapa 4
+
+Rotas, partes reaproveitadas, testes e pontos a decidir estão em `etapa-4.md`.
 
 ## O que a etapa 4 precisa respeitar
 

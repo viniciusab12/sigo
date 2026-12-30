@@ -81,7 +81,8 @@ def measure(client: Client, path: str, **headers: str) -> None:
         return
     cuts = statistics.quantiles(times, n=100, method="inclusive")
     print(
-        f"{path:<14} p50 {cuts[49]:5.0f} ms | p95 {cuts[94]:5.0f} ms | pior {max(times):5.0f} ms | "
+        f"{path:<14} média {statistics.fmean(times):.0f} | p50 {cuts[49]:.0f} | p95 {cuts[94]:.0f} | "
+        f"p99 {cuts[98]:.0f} | pior {max(times):.0f} ms | "
         f"{len(times)} certas, {len(failures)} falhas"
     )
 

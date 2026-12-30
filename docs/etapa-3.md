@@ -1,10 +1,10 @@
 # Etapa 3: ambiente e primeiro caminho completo
 
 - Data: 29/12/2026, com nota de 30/12/2026
-- Estado: concluída e revisada; relatório 1.1 aguarda validação
+- Estado: concluída e revisada; relatório 1.2 aguarda validação
 - Caminho no repositório: `docs/etapa-3.md`
 
-**Nota de 30/12/2026:** este documento registra o que foi feito em 29/12/2026, com os números daquele dia. A revisão técnica mudou parte disso. Os números atuais estão em `revisao-etapa-3.md` e no relatório, versão 1.1.
+**Nota de 30/12/2026:** este documento registra o que foi feito em 29/12/2026, com os números daquele dia. A revisão técnica mudou parte disso. Os números atuais estão em `revisao-etapa-3.md` e no relatório, versão 1.2.
 
 **Objetivo:** abrir o SIGO no iPhone, entrar com uma conta e ver um dado que veio do banco, passando pela API, com tudo publicado de graça. Ainda sem agenda nem tarefas.
 
