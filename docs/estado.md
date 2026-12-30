@@ -38,7 +38,7 @@ Aplicativo mobile de gestão pessoal que reúne agenda, tarefas e estudos e prop
 |---|---|---|
 | 1 | Arquitetura e decisões | Concluída, versão 1.1; relatório em `etapas/etapa-1.pdf` |
 | 2 | Banco do MVP e RLS | Concluída, versão 1.2; relatório em `etapas/etapa-2.pdf` |
-| 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Concluída e revisada, versão 1.1; relatório em `etapas/etapa-3.pdf` |
+| 3 | Ambiente, login, uma rota, uma tela, CI e deploy | Concluída e revisada, versão 1.2; relatório em `etapas/etapa-3.pdf` |
 | 4 | Agenda, Tarefas e tela Hoje | Planejada |
 | 5 | Universidade | Planejada |
 | 6 | Motor e propostas | Planejada |
@@ -72,14 +72,14 @@ Relatório: `etapas/etapa-2.pdf`.
 | 3.5 Verificações automáticas | Concluída |
 | 3.6 Publicação | Concluída |
 | 3.7 Cópia de segurança | Concluída; primeira cópia real restaurada em ensaio |
-| 3.8 Relatório | Versão 1.1 entregue; aguarda validação |
-| Revisão técnica | Seis blocos concluídos; `revisao-etapa-3.md` |
+| 3.8 Relatório | Versão 1.2 entregue; aguarda validação |
+| Revisão técnica | Seis blocos e um complemento de registros concluídos; `revisao-etapa-3.md` |
 
 Projeto no Supabase, usado também para os dados reais (decisão 023): organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. Oito migrações aplicadas; a última foi `20261229230000_protect_history.sql`, em 29/12/2026. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Validar o relatório da etapa 3, versão 1.1. Depois, com aprovação do autor, começar a etapa 4 nesta ordem:
+Validar o relatório da etapa 3, versão 1.2. Depois, com aprovação do autor, começar a etapa 4 nesta ordem:
 
 | Tarefa | Entrega |
 |---|---|
@@ -90,7 +90,7 @@ Validar o relatório da etapa 3, versão 1.1. Depois, com aprovação do autor, 
 | 4.5 | Consulta sem internet (GER-2) |
 | 4.6 | Relatório |
 
-O que a etapa 4 precisa respeitar está em `revisao-etapa-3.md`, no final.
+O plano está em `etapa-4.md`. O que a etapa precisa respeitar está em `revisao-etapa-3.md`, no final.
 
 ## Pendências
 
@@ -100,6 +100,7 @@ O que a etapa 4 precisa respeitar está em `revisao-etapa-3.md`, no final.
 | Recuperação de senha (CON-2) | Tarefa 4.1, antes do uso diário |
 | Roteiro manual de acessibilidade, partes 2 a 5 | Durante a etapa 4 |
 | Base de cálculo dos 75% de frequência | Etapa 5, com a coordenação do curso |
+| Repetir a busca por falhas conhecidas nas bibliotecas | Começo de cada etapa |
 | Licença do código | Antes da divulgação |
 
 ## Regras de trabalho
