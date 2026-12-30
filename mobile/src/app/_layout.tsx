@@ -4,9 +4,11 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 
 import { Loading, Screen } from '@/components/ui';
+import { NewPasswordScreen } from '@/features/auth/new-password-screen';
 import { SessionProvider, useSession } from '@/features/auth/session';
 import { ApiError } from '@/lib/api';
 import { openLatestVersion } from '@/lib/latest-version';
+import { recoveryLink } from '@/lib/recovery-link';
 
 const MINUTE = 60_000;
 
@@ -40,6 +42,7 @@ export default function RootLayout() {
 
 function Navigation() {
   const { loading, userId } = useSession();
+  const [link, setLink] = useState(recoveryLink);
   if (loading) {
     return (
       <Screen centered>
@@ -47,6 +50,7 @@ function Navigation() {
       </Screen>
     );
   }
+  if (link) return <NewPasswordScreen link={link} onDone={() => setLink(null)} />;
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!userId} redirectTo="sign-in">
@@ -54,6 +58,7 @@ function Navigation() {
       </Stack.Protected>
       <Stack.Protected guard={!userId} redirectTo="index">
         <Stack.Screen name="sign-in" />
+        <Stack.Screen name="recover-password" />
       </Stack.Protected>
     </Stack>
   );

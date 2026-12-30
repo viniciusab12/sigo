@@ -15,6 +15,20 @@ export const supabase = createClient(config.supabaseUrl, config.supabaseKey, {
   },
 });
 
+/**
+ * Usado só para trocar a senha esquecida. Não guarda sessão, então abrir um link não muda quem está conectado.
+ * "implicit" faz o link funcionar em qualquer navegador, e não só no que fez o pedido (decisão 028).
+ */
+export const recoveryClient = createClient(config.supabaseUrl, config.supabaseKey, {
+  auth: {
+    storageKey: 'sigo-recovery',
+    flowType: 'implicit',
+    persistSession: false,
+    autoRefreshToken: false,
+    detectSessionInUrl: false,
+  },
+});
+
 // No iPhone, a renovação do token para enquanto o app está em segundo plano.
 if (!isWeb) {
   AppState.addEventListener('change', (state) => {

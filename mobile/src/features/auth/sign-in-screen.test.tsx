@@ -1,10 +1,12 @@
 import { AuthApiError, AuthRetryableFetchError } from '@supabase/supabase-js';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import { supabase } from '@/lib/supabase';
 
 import { SignInScreen } from './sign-in-screen';
 
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('@/lib/supabase', () => ({
   supabase: { auth: { signInWithPassword: jest.fn(), signUp: jest.fn() } },
 }));
@@ -68,4 +70,10 @@ test.each([
   await fireEvent.press(screen.getByRole('button', { name: 'Criar uma conta' }));
   await fill('eu@exemplo.com', 'senha-longa', 'Criar conta');
   expect(await screen.findByText(/^Se este e-mail puder ser cadastrado/)).toBeTruthy();
+});
+
+test('leva à recuperação de senha', async () => {
+  await render(<SignInScreen />);
+  await fireEvent.press(screen.getByRole('button', { name: 'Esqueci minha senha' }));
+  expect(router.push).toHaveBeenCalledWith('/recover-password');
 });

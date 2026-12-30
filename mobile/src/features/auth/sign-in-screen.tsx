@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -81,6 +82,9 @@ export function SignInScreen() {
       </View>
 
       <Button title={creating ? 'Criar conta' : 'Entrar'} onPress={submit} busy={busy} />
+      {creating ? null : (
+        <Button title="Esqueci minha senha" onPress={() => router.push('/recover-password')} kind="plain" />
+      )}
       <Button title={creating ? 'Já tenho conta' : 'Criar uma conta'} onPress={switchMode} kind="plain" />
     </Screen>
   );

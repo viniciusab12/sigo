@@ -1,12 +1,12 @@
 # Etapa 4: tarefas, agenda e tela Hoje
 
 - Data: 30/12/2026
-- Estado: planejada; o início depende da aprovação do autor
+- Estado: em andamento; a tarefa 4.1 está implementada e aguarda teste no iPhone
 - Caminho no repositório: `docs/etapa-4.md`
 
 **Objetivo:** registrar tarefas e compromissos e ver o dia na tela Hoje. É a primeira etapa com uso diário.
 
-Tudo aqui é proposta. Rotas e telas podem mudar durante cada tarefa.
+O que ainda não foi feito é proposta. Rotas e telas podem mudar durante cada tarefa.
 
 | Tarefa | Requisitos | Pronta quando |
 |---|---|---|
@@ -63,8 +63,27 @@ Cada rota nova entra no teste de isolamento e é medida com `measure_latency.py`
 
 ## Pontos a decidir ou conferir antes de programar
 
-1. **Link ou código na recuperação de senha.** O link só funciona no mesmo navegador que fez o pedido. No iPhone, o SIGO na Tela de Início e o Safari podem guardar dados separados, e o link abriria no Safari. Um código digitado no app evita isso. Falta conferir se o plano gratuito permite mudar o texto do e-mail.
+1. **Link ou código na recuperação de senha.** Decidido: link que funciona em qualquer navegador (decisão 028).
 2. **Ordem das tarefas na tela Hoje.** A pontuação completa é do motor, na etapa 6. A sugestão é ordenar por prazo e, em caso de empate, por importância.
 3. **Edição das preferências (CON-3).** Só o fuso afeta esta etapa. A sugestão é deixar a edição para a etapa 6.
 
 As regras que valem para todas as tarefas estão no fim de `revisao-etapa-3.md`.
+
+## Andamento
+
+### 4.1 Recuperação de senha: implementada, aguarda teste no iPhone
+
+**O que mudou no app:** botão "Esqueci minha senha", tela para pedir o link e tela para criar a senha nova. A API, o banco e o painel do Supabase não mudaram.
+
+**Arquivos novos:** `mobile/index.js`, `src/lib/recovery-link.ts`, `src/app/recover-password.tsx`, e `recover-password-screen.tsx` e `new-password-screen.tsx` em `src/features/auth`.
+
+**Testes, em 30/12/2026:**
+- 23 testes novos, escritos antes do código. No total, 56 testes do app passaram;
+- 18 conferências no Chrome, com o app montado e o serviço de login oficial do Supabase, versão 2.201.0, rodando em ambiente de teste com um correio falso. Entre elas: link aberto em outro navegador, página recarregada, falta de internet, link usado duas vezes, senha igual à atual e sessão do outro aparelho encerrada.
+
+**Problema encontrado nesse teste:** o Expo Router recolocava no endereço o acesso temporário que o app já tinha tirado. O link passou a ser lido antes de o roteador carregar.
+
+**Limitações:**
+- o Supabase envia no máximo 2 e-mails por hora. O app mostra a mesma mensagem quando o limite é atingido, para não revelar se a conta existe;
+- o e-mail chega em inglês, porque o plano gratuito não permite mudar o texto;
+- o teste no navegador foi feito com um roteiro à parte e não roda no GitHub.
