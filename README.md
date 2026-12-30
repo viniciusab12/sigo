@@ -31,6 +31,7 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 - [Migrações](docs/migracoes.md)
 - [Cópia de segurança](docs/backup.md)
 - [Plano de recuperação](docs/recuperacao.md)
+- [Acessibilidade](docs/acessibilidade.md)
 - [Revisão da etapa 1](docs/revisao-etapa-1.md)
 - [Scripts do banco](supabase/README.md)
 - [API](api/README.md)
