@@ -6,7 +6,7 @@
 - Caminho no repositório: `docs/modelo-conceitual.md`
 - Depende de: `docs/requisitos.md` 0.3, `docs/casos-de-uso.md` 0.1 e `docs/motor.md` 0.1
 
-Tudo neste documento está **planejado**. Nada foi implementado.
+**Situação em 30/12/2026:** implementado nas migrações e aplicado no Supabase. As telas que usam estes dados estão planejadas, exceto a do perfil.
 
 O modelo conceitual mostra quais informações existem e como se relacionam. Colunas, tipos e SQL ficam para as tarefas 2.2 e 2.3.
 

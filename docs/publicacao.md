@@ -1,6 +1,6 @@
 # Publicação do SIGO
 
-- Data: 29/12/2026
+- Data: 30/12/2026
 - Estado: em uso desde 29/12/2026
 - Caminho no repositório: `docs/publicacao.md`
 
@@ -17,7 +17,7 @@ O arquivo `render.yaml` descreve o serviço. O Render publica sozinho cada mudan
 Três valores são digitados no painel e nunca entram no repositório: `DB_PASSWORD`, `CONTEXT_KEY` e `ALLOWED_ORIGINS`. Os dois primeiros são os mesmos de `api/.env`.
 
 **Limites do plano gratuito**
-- A API dorme depois de 15 minutos sem uso, e a volta leva cerca de um minuto. O app avisa.
+- O Render suspende a API depois de 15 minutos sem pedidos, e a retomada leva cerca de um minuto. O app avisa.
 - São 750 horas por mês, o bastante para um serviço ligado o mês inteiro.
 - Se um limite for passado, o serviço é suspenso até o mês seguinte. Sem cartão cadastrado, não há cobrança.
 
@@ -30,6 +30,10 @@ npm.cmd run publish:web
 ```
 
 O comando confere se o código é o da `main` do GitHub, monta a versão web, acrescenta a política de segurança e envia. Se houver mudança na pasta `mobile` que não passou pelo GitHub, ele para sem publicar. O endereço da API fica em `mobile/.env.production`.
+
+### Quando a versão nova chega ao celular
+
+A hospedagem deixa o navegador reaproveitar a página por até uma hora. Por isso, ao abrir, o app pede a página de novo e se recarrega uma vez se o código mudou (`src/lib/latest-version.ts`). Sem internet, ele continua com a versão que abriu.
 
 ### Política de segurança da página
 

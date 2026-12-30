@@ -10,7 +10,7 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 
 **Situação:** em desenvolvimento. O banco, a API e o app estão publicados em planos gratuitos. A API tem a base e a rota de perfil. O app tem login e a tela Hoje com o perfil.
 
-## Tecnologias previstas
+## Tecnologias
 
 - App: React Native, Expo e TypeScript, com versão web do mesmo código.
 - API: Python e FastAPI.
@@ -47,4 +47,4 @@ Aplicativo de gestão pessoal para celular que reúne agenda, tarefas e estudos 
 - [Riscos](docs/riscos.md)
 - [Relatório da etapa 1 em PDF](docs/etapas/etapa-1.pdf)
 - [Relatório da etapa 2 em PDF](docs/etapas/etapa-2.pdf)
-- [Relatório da etapa 3 em PDF](docs/etapas/etapa-3.pdf)
+- [Relatório da etapa 3 em PDF, versão 1.1](docs/etapas/etapa-3.pdf)

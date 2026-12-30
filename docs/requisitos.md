@@ -6,7 +6,7 @@
 - Caminho no repositório: `docs/requisitos.md`
 - Depende de: `docs/escopo.md`, versão 0.4
 
-Tudo neste documento está **planejado**. Nada foi implementado.
+**Situação em 30/12/2026:** a etapa 3 implementou CON-1 e a base de segurança, e parte de CON-3, GER-1, GER-3 e GER-5. A situação de cada item, com a evidência, está em `etapas/etapa-3.pdf`, seção 10. O restante está planejado.
 
 ## 1. Como ler
 

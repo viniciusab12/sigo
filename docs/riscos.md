@@ -1,8 +1,8 @@
 # Riscos do SIGO
 
-- Versão: 1.3
-- Data: 29/12/2026
-- Estado: validado em 29/12/2026
+- Versão: 1.4
+- Data: 30/12/2026
+- Estado: revisto ao fim da etapa 3
 - Caminho no repositório: `docs/riscos.md`
 
 As avaliações de chance e impacto são julgamentos, não medições. Este documento é revisto ao fim de cada etapa.
@@ -23,6 +23,8 @@ As avaliações de chance e impacto são julgamentos, não medições. Este docu
 | R12 | Computador não rodar o Supabase local | Ocorreu | Baixo | 8 GB de memória | Decisão 022: desenvolver sem Docker | Projeto gratuito de desenvolvimento e testes no GitHub |
 | R13 | Token lido por código malicioso na versão web | Baixa | Alto | Dependência suspeita ou script externo | Sem scripts de terceiros, CSP e token curto | Encerrar as sessões, remover a causa e publicar de novo |
 | R14 | Diferença entre a versão web e o Expo Go | Média | Médio | Tela que funciona em um e falha no outro | Conferir cada tela nos dois | Corrigir antes de seguir para outro módulo |
+| R15 | Uma migração alterar ou apagar dados reais, porque há um só banco | Baixa | Alto | `update`, `delete` ou `drop` em uma migração | Roteiro de `migracoes.md`, cópia antes de aplicar e ensaio com a cópia | `recuperacao.md`, seção 5 |
+| R16 | Perder o acesso à conta do SIGO por esquecer a senha | Média | Médio | Senha fora do gerenciador | Tarefa 4.1, no começo da etapa 4 | Os dados continuam no banco; ainda não há caminho testado para entrar |
 
 ## Os três que exigem mais atenção
 

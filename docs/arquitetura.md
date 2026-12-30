@@ -6,7 +6,7 @@
 - Caminho no repositório: `docs/arquitetura.md`
 - Depende de: `docs/escopo.md` 0.3, `docs/requisitos.md` 0.2 e `docs/casos-de-uso.md` 0.1
 
-Tudo neste documento está **planejado**. Nada foi implementado.
+**Situação em 30/12/2026:** app, API, banco e login estão implementados e publicados, com o módulo de perfil. Os demais módulos, o cache no aparelho e o motor estão planejados.
 
 ## 1. Visão geral
 

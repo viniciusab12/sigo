@@ -29,6 +29,8 @@ Cada arquivo guarda uma decisão, o motivo e o que ela custa.
 | [023](023-dados-reais-no-mesmo-projeto.md) | Os dados reais ficam no projeto que já existe | Aceita |
 | [024](024-copia-em-python.md) | Cópia de segurança feita por um script próprio | Aceita |
 | [025](025-historico-sem-atalhos.md) | O banco protege o histórico em todos os caminhos | Aceita |
+| [026](026-publicacao-manual-do-app.md) | O app é publicado por um comando, só a partir da `main` | Aceita |
+| [027](027-sessao-no-navegador.md) | Na web, a sessão fica no armazenamento do navegador | Aceita |
 
 ## Como usar
 

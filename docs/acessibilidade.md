@@ -2,7 +2,7 @@
 
 - Versão: 1.0
 - Data: 30/12/2026
-- Estado: roteiro escrito; as partes 1 a 5 aguardam a primeira execução
+- Estado: em uso; teste 1.3 executado no iPhone
 - Caminho no repositório: `docs/acessibilidade.md`
 
 O requisito RNF-11 pede que o texto acompanhe a fonte do aparelho e que nenhum estado dependa só de cor. Parte disso só uma pessoa consegue conferir. Repita este roteiro ao fim de cada etapa que mudar telas.
@@ -24,7 +24,7 @@ Ajustes, Tela e Brilho, Tamanho do Texto. Para tamanhos maiores: Ajustes, Acessi
 |---|---|---|---|
 | 1.1 | Menor tamanho | O texto diminui, e tocar em um campo não amplia a página | |
 | 1.2 | Tamanho padrão | Tela normal | |
-| 1.3 | Maior tamanho comum | O texto cresce, sem corte e sem rolagem para o lado | |
+| 1.3 | Maior tamanho comum | O texto cresce, sem corte e sem rolagem para o lado | Passou no login, em 30/12/2026, no iPhone do autor |
 | 1.4 | Maior tamanho de acessibilidade | Tudo continua legível, com rolagem para baixo | |
 
 ## 2. Leitor de tela, no iPhone (VoiceOver)
