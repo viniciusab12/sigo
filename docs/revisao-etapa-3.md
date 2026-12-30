@@ -1,7 +1,7 @@
 # Revisão técnica da Etapa 3
 
 - Data: 29/12/2026
-- Estado: em andamento. Blocos 1 a 3 validados; bloco 4 implementado e testado localmente
+- Estado: em andamento. Blocos 1 a 4 validados; bloco 5 implementado e testado localmente
 - Base: commit `4656154`
 - Caminho no repositório: `docs/revisao-etapa-3.md`
 
@@ -16,8 +16,8 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 | 5 | A política da página não é testada no GitHub, e o app pode ser publicado de código não aprovado | Médio | 3 | Publicado |
 | 6 | `config.jsonc` difere da configuração real do Supabase | Médio | 3 | Publicado |
 | 7 | Bibliotecas indiretas da API e `eas-cli` sem versão fixa | Médio | 3 | Publicado |
-| 8 | Uma cópia antiga não restaura depois de uma migração que cria tabela | Médio | 4 | Implementado, testado localmente |
-| 9 | Na web, o texto não acompanha a fonte do aparelho, e a borda dos campos tem pouco contraste | Médio | 5 | Pendente |
+| 8 | Uma cópia antiga não restaura depois de uma migração que cria tabela | Médio | 4 | Validado com a cópia real |
+| 9 | Na web, o texto não acompanha a fonte do aparelho, e a borda dos campos tem pouco contraste | Médio | 5 | Implementado, testado localmente |
 | 10 | Banco indisponível gera erro 500 genérico | Baixo | 2 | Publicado |
 | 11 | `configurar_api.py` apaga `ALLOWED_ORIGINS` | Baixo | 3 | Publicado |
 | 12 | Documentos com situação desatualizada | Baixo | 6 | Pendente |
@@ -125,3 +125,23 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 O requisito RNF-4 pede 95% das respostas em até 1 segundo. Ele foi atendido nas duas rotas que existem.
 
 A diferença entre as medianas é de 18 ms. Quase todo o tempo é a distância e a rede, e não o login nem o banco. Por isso, a etapa 4 deve preferir uma resposta que já traga a tela inteira a vários pedidos em sequência.
+
+## Bloco 5: acessibilidade
+
+**Problema:** na versão web, que é a usada no dia a dia, os tamanhos de texto eram fixos. Quem aumentasse a fonte do iPhone continuaria vendo o SIGO do mesmo tamanho, contra o requisito RNF-11. O contorno dos campos tinha contraste de 1,4 e 1,5 para 1, e a recomendação é de 3 para 1.
+
+**O que mudou:**
+- os tamanhos de texto passaram a ser relativos, e no iPhone a base é o tamanho escolhido em Ajustes;
+- os campos têm uma cor de contorno própria, mais forte. As linhas que só separam continuam discretas;
+- um teste automático confere o contraste nos dois temas;
+- com o cadastro fechado no Supabase, o app explica o motivo. Antes, ele pediria para conferir os dados;
+- `acessibilidade.md` traz o roteiro de testes manuais.
+
+**Efeito visível:** no tamanho padrão do iPhone, o texto fica cerca de 6% maior, porque a base dele é 17 px, e não 16.
+
+**Testes, em 30/12/2026:** 33 testes do app; no Chrome, cinco tamanhos de base em duas larguras de tela, sem corte nem rolagem para o lado.
+
+**Limitações:**
+- o ajuste do iPhone só pode ser conferido no próprio iPhone;
+- depois de mudar o tamanho em Ajustes, pode ser preciso recarregar o app;
+- leitor de tela, teclado do iPhone e zoom seguem no roteiro manual, ainda não executado.

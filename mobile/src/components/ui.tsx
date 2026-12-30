@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,7 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { space, useColors } from '@/theme';
+import { space, textSize, useColors } from '@/theme';
 
 export function Screen({ children, centered }: { children: ReactNode; centered?: boolean }) {
   const colors = useColors();
@@ -52,7 +53,7 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
       <TextInput
         accessibilityLabel={label}
         placeholderTextColor={colors.muted}
-        style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.border }]}
+        style={[styles.input, { color: colors.text, backgroundColor: colors.surface, borderColor: colors.fieldBorder }]}
         {...props}
       />
     </View>
@@ -100,17 +101,23 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { flexGrow: 1, width: '100%', maxWidth: 560, alignSelf: 'center', padding: space.lg, gap: space.md },
   centered: { justifyContent: 'center' },
-  title: { fontSize: 30, fontWeight: '700', letterSpacing: -0.4 },
-  heading: { fontSize: 18, fontWeight: '600' },
-  body: { fontSize: 16, lineHeight: 23 },
-  muted: { fontSize: 15, lineHeight: 21 },
-  error: { fontSize: 15, lineHeight: 21, fontWeight: '500' },
+  title: { fontSize: textSize(30), fontWeight: '700', letterSpacing: -0.4 },
+  heading: { fontSize: textSize(18), fontWeight: '600' },
+  body: { fontSize: textSize(16), lineHeight: textSize(23) },
+  muted: { fontSize: textSize(15), lineHeight: textSize(21) },
+  error: { fontSize: textSize(15), lineHeight: textSize(21), fontWeight: '500' },
   field: { gap: space.xs },
-  label: { fontSize: 15, fontWeight: '500' },
-  // 16 px ou mais: abaixo disso, o Safari do iPhone amplia a página ao tocar no campo.
-  input: { fontSize: 16, minHeight: 48, borderWidth: 1, borderRadius: 10, paddingHorizontal: space.md },
+  label: { fontSize: textSize(15), fontWeight: '500' },
+  // Nunca menos de 16 px: abaixo disso, o Safari do iPhone amplia a página ao tocar no campo.
+  input: {
+    fontSize: Platform.OS === 'web' ? ('max(16px, 1rem)' as unknown as number) : 16,
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: space.md,
+  },
   button: { minHeight: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.md },
-  buttonText: { fontSize: 16, fontWeight: '600' },
+  buttonText: { fontSize: textSize(16), fontWeight: '600' },
   dimmed: { opacity: 0.6 },
   loading: { alignItems: 'center', gap: space.md, paddingVertical: space.xl },
 });

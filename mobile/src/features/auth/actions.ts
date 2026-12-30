@@ -37,6 +37,7 @@ export async function signUp(email: string, password: string): Promise<SignUpRes
   if (!error || error.code === 'user_already_exists') return { confirmEmail: !data.session };
   if (isAuthRetryableFetchError(error)) return { error: OFFLINE };
   if (error.status === 429) return { error: TOO_MANY };
+  if (error.code === 'signup_disabled') return { error: 'O cadastro de contas novas está fechado.' };
   if (error.code === 'weak_password') return { error: 'Escolha uma senha mais difícil de adivinhar.' };
   return { error: 'Não foi possível criar a conta. Confira os dados e tente de novo.' };
 }

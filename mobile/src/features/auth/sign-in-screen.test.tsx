@@ -50,6 +50,15 @@ test('não envia dados incompletos', async () => {
   expect(auth.signUp).not.toHaveBeenCalled();
 });
 
+test('com o cadastro fechado, explica o motivo', async () => {
+  const error = new AuthApiError('x', 422, 'signup_disabled');
+  auth.signUp.mockResolvedValue({ data: { session: null }, error });
+  await render(<SignInScreen />);
+  await fireEvent.press(screen.getByRole('button', { name: 'Criar uma conta' }));
+  await fill('eu@exemplo.com', 'senha-longa', 'Criar conta');
+  expect(await screen.findByText('O cadastro de contas novas está fechado.')).toBeTruthy();
+});
+
 test.each([
   ['conta nova', { data: { session: null }, error: null }],
   ['e-mail já usado', { data: { session: null }, error: new AuthApiError('x', 422, 'user_already_exists') }],
