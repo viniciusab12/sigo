@@ -45,16 +45,23 @@ async function toError(response: Response): Promise<ApiError> {
   );
 }
 
+const sessionUnconfirmed = () =>
+  new ApiError('auth_unavailable', 'Não foi possível confirmar sua sessão. Tente novamente.');
+
+/** Respostas em que o Supabase recusa a renovação. As outras falhas podem passar sozinhas. */
+const REFUSED = [400, 401, 403];
+
 async function get<T>(path: string): Promise<T> {
   const { data, error } = await supabase.auth.getSession();
-  if (error) throw new ApiError('auth_unavailable', 'Não foi possível confirmar sua sessão. Tente novamente.');
+  if (error) throw sessionUnconfirmed();
   if (!data.session) throw new ApiError('invalid_token', 'Entre novamente.');
 
   let response = await send(path, data.session.access_token);
   if (response.status === 401) {
-    // Renova o token e repete uma vez. Se ainda assim for recusado, volta ao login.
+    // Renova o token e repete uma vez. Só uma recusa clara, do Supabase ou da API, leva de volta ao login.
     const renewed = await supabase.auth.refreshSession();
     if (renewed.data.session) response = await send(path, renewed.data.session.access_token);
+    else if (!REFUSED.includes(renewed.error?.status ?? 0)) throw sessionUnconfirmed();
     if (response.status === 401) await supabase.auth.signOut({ scope: 'local' });
   }
   if (!response.ok) throw await toError(response);
