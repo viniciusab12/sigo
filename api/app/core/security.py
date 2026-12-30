@@ -16,10 +16,23 @@ from app.core.errors import AppError, Unauthorized
 ALGORITHMS = ["ES256", "RS256"]
 
 
+class PublicKeys(jwt.PyJWKClient):
+    """Busca as chaves públicas. Qualquer falha nessa busca é do serviço de login, nunca do token.
+
+    Não dá para saber se o token é válido. Um 401 tiraria a pessoa da conta sem motivo.
+    """
+
+    def fetch_data(self):
+        try:
+            return super().fetch_data()
+        except (jwt.PyJWTError, ValueError, OSError) as error:
+            raise AppError(503, "auth_unavailable", "O login está indisponível. Tente novamente.") from error
+
+
 class TokenVerifier:
     def __init__(self, issuer: str):
         self.issuer = issuer
-        self.keys = jwt.PyJWKClient(f"{issuer}/.well-known/jwks.json", timeout=10)
+        self.keys = PublicKeys(f"{issuer}/.well-known/jwks.json", timeout=10)
 
     def user_id(self, token: str) -> UUID:
         try:
@@ -36,9 +49,6 @@ class TokenVerifier:
             if claims.get("role") != "authenticated":
                 raise Unauthorized()
             return UUID(claims["sub"])
-        except (jwt.PyJWKClientConnectionError, jwt.PyJWKSetError) as error:
-            # Não dá para saber se o token é válido. Um 401 tiraria a pessoa da conta sem motivo.
-            raise AppError(503, "auth_unavailable", "O login está indisponível. Tente novamente.") from error
         except (jwt.PyJWTError, ValueError) as error:
             raise Unauthorized() from error
 

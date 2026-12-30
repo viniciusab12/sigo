@@ -6,6 +6,8 @@ import traceback
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import TimeoutError as NoFreeConnection
 from starlette.exceptions import HTTPException
 
 log = logging.getLogger("sigo")
@@ -30,7 +32,16 @@ def error_response(request_id: str, error: AppError) -> JSONResponse:
     return JSONResponse(body, status_code=error.status, headers=headers)
 
 
-def internal_error() -> AppError:
+def unexpected_error(error: Exception) -> AppError:
+    """Separa o que pode passar sozinho (503) de um defeito (500).
+
+    OperationalError reúne as falhas de funcionamento do banco: fora do ar, conexão perdida, tempo esgotado
+    e disputa entre transações. Dado recusado por uma regra é de outra classe e continua sendo 500.
+    """
+    if isinstance(error, OperationalError | NoFreeConnection):
+        return AppError(
+            503, "service_unavailable", "O servidor está indisponível no momento. Tente novamente."
+        )
     return AppError(500, "internal_error", "Algo deu errado. Tente novamente.")
 
 
@@ -57,6 +68,8 @@ HTTP_ERRORS = {
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(AppError)
     async def expected(request: Request, error: AppError):
+        if error.status >= 500:
+            log_exception(request.state.request_id, error.__cause__ or error)
         return error_response(request.state.request_id, error)
 
     @app.exception_handler(HTTPException)

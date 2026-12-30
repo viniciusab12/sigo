@@ -1,3 +1,5 @@
+import { AuthApiError, AuthRetryableFetchError, AuthUnknownError } from '@supabase/supabase-js';
+
 import { api } from './api';
 import { supabase } from './supabase';
 
@@ -38,6 +40,28 @@ test('se o token novo também for recusado, sai da conta', async () => {
   await expect(api.profile()).rejects.toMatchObject({ code: 'invalid_token' });
   expect(fetchMock).toHaveBeenCalledTimes(2);
   expect(auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+});
+
+const notRenewed = (error: Error) => ({ data: { session: null }, error });
+
+test('se o Supabase recusar a renovação, sai da conta', async () => {
+  fetchMock.mockResolvedValue(reply(401, { code: 'invalid_token', message: 'Entre novamente.' }));
+  auth.refreshSession.mockResolvedValue(notRenewed(new AuthApiError('x', 400, 'refresh_token_not_found')));
+  await expect(api.profile()).rejects.toMatchObject({ code: 'invalid_token' });
+  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+});
+
+test.each([
+  ['sem internet', new AuthRetryableFetchError('x', 0)],
+  ['Supabase fora do ar', new AuthRetryableFetchError('x', 503)],
+  ['muitos pedidos', new AuthApiError('x', 429, 'over_request_rate_limit')],
+  ['resposta ilegível', new AuthUnknownError('x', new Error())],
+])('renovação que falha por motivo passageiro não tira da conta: %s', async (_name, error) => {
+  fetchMock.mockResolvedValue(reply(401, { code: 'invalid_token', message: 'Entre novamente.' }));
+  auth.refreshSession.mockResolvedValue(notRenewed(error));
+  await expect(api.profile()).rejects.toMatchObject({ code: 'auth_unavailable' });
+  expect(auth.signOut).not.toHaveBeenCalled();
 });
 
 test('falha do servidor ou da rede não tira a pessoa da conta', async () => {

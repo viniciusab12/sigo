@@ -6,7 +6,7 @@ import uuid
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from app.core.errors import error_response, internal_error, log_exception
+from app.core.errors import error_response, log_exception, unexpected_error
 
 log = logging.getLogger("sigo")
 
@@ -38,7 +38,7 @@ class RequestLog:
             log_exception(request_id, error)
             if status:  # a resposta já começou; não dá para trocá-la
                 raise
-            await error_response(request_id, internal_error())(scope, receive, send_with_id)
+            await error_response(request_id, unexpected_error(error))(scope, receive, send_with_id)
         finally:
             # Registra o modelo da rota (/v1/tasks/{id}), e não o endereço com valores.
             route = getattr(scope.get("route"), "path", "-")

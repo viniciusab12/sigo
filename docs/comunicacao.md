@@ -180,12 +180,13 @@ Uma proposta pendente é tratada como expirada quando todos os seus horários j�
 |---|---|---|
 | 200 / 201 | Sucesso / registro criado | Atualiza a tela |
 | 204 | Excluído, sem conteúdo | Remove da lista |
-| 401 | Token ausente, inválido ou vencido | Renova e repete uma vez; se falhar, volta ao login |
+| 401 | Token ausente, inválido ou vencido | Renova e repete uma vez. Volta ao login só se a renovação ou o token novo for recusado; se a renovação falhar por outro motivo, mantém a sessão |
 | 404 | Não existe para este usuário | Avisa e atualiza a lista |
 | 409 | Conflito com o estado atual | Mostra as opções |
 | 422 | Dados inválidos | Indica o campo |
 | 500 | Falha interna | Mostra mensagem genérica e opção de repetir |
-| 503 | Não foi possível buscar a chave que confere o login | Mantém a sessão e oferece repetir |
+| 503 `auth_unavailable` | Não foi possível buscar a chave que confere o login | Mantém a sessão e oferece repetir |
+| 503 `service_unavailable` | Banco fora do ar, conexão perdida, conexões ocupadas ou tempo esgotado | Mantém a sessão e oferece repetir |
 
 ### Formato de erro
 
