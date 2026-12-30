@@ -41,6 +41,7 @@ O processo completo está em `docs/migracoes.md`.
 | `historico.sql` | Tentativas de reescrever propostas decididas e blocos realizados |
 | `falsificacao.sql` | Tentativas de se passar por outro usuário com SQL livre |
 | `conexao.py` | Conexões reais, pedidos simultâneos e checagem ao iniciar |
+| `massa.sql` | Isolamento com 20 pessoas e cerca de 21 mil linhas |
 | `dados_ficticios.sql` | Coerência dos dados de `seed.sql` |
 | `copia.py` | Cifra, cópia, ensaio de restauração e cópias adulteradas |
 
