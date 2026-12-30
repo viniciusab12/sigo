@@ -3,7 +3,9 @@ import copy
 import json
 import os
 import pathlib
+import shutil
 import sys
+import tempfile
 
 import psycopg
 
@@ -96,4 +98,29 @@ else:
     recusa("registros sem par são acusados", "sem par", ensaio_com(sem_tarefas))
     recusa("tabela que falta é acusada", "events", ensaio_com(sem_tabela))
     recusa("coluna desconhecida é acusada", "inventada", ensaio_com(coluna_a_mais))
+
+    # Uma cópia feita hoje precisa voltar depois que o banco mudar. A mudança abaixo é a mais difícil:
+    # tabela nova, e coluna obrigatória calculada a partir dos dados que já existiam.
+    originais = sorted((m.AQUI / "migrations").glob("*.sql"))
+    antiga = {**foto, "migracoes": [a.name.split("_")[0] for a in originais]}
+    with tempfile.TemporaryDirectory() as nome:
+        pasta = pathlib.Path(nome)
+        for arquivo in originais:
+            shutil.copy(arquivo, pasta)
+        (pasta / "99990101000000_futura.sql").write_text(
+            "create table pos.novidade (id int);"
+            "alter table pos.tasks add column title_size int;"
+            "update pos.tasks set title_size = length(title);"
+            "alter table pos.tasks alter column title_size set not null;", encoding="utf-8")
+        m.MIGRACOES = pasta
+        with m.banco_temporario() as local, psycopg.connect(**local["acesso"], autocommit=True) as c:
+            m.restaura_no_tempo(c, antiga)
+            certas = c.execute("select count(*) from pos.tasks where title_size = length(title)").fetchone()[0]
+            confere("cópia antiga volta, e a mudança seguinte alcança os dados dela",
+                    certas == tabela(foto, "tasks")["linhas"] > 0 and "novidade" in m.tabelas_de_pos(c))
+            recusa("restaurar em banco com outras migrações", "99990101000000", lambda: m.mesmas_migracoes(
+                antiga["migracoes"] + ["99990101000000"], antiga["migracoes"]))
+        m.MIGRACOES = m.AQUI / "migrations"
+    futura = {**foto, "migracoes": [*antiga["migracoes"], "99990101000000"]}
+    recusa("cópia mais nova que os arquivos da pasta", "git pull", lambda: m.ensaia(futura))
 print("Todos os testes da cópia passaram")

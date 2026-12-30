@@ -1,7 +1,7 @@
 # Cópia de segurança e recuperação do SIGO
 
-- Versão: 2.0
-- Data: 29/12/2026
+- Versão: 2.1
+- Data: 30/12/2026
 - Estado: em uso; primeira cópia real ensaiada em 29/12/2026
 - Caminho no repositório: `docs/backup.md`
 
@@ -34,10 +34,11 @@ api\.venv\Scripts\python.exe supabase\copia.py ensaiar backups\ARQUIVO.sigo
 |---|---|
 | `criar` | Lê tudo de uma vez só, cifra, grava em `backups/`, abre o arquivo de novo e compara |
 | `ensaiar` | Restaura em um PostgreSQL temporário no computador, compara valor por valor, confere as ligações, testa a proteção entre usuários e apaga tudo |
-| `restaurar` | Grava a cópia no projeto ligado, que precisa estar vazio |
+| `restaurar` | Grava a cópia no projeto ligado, que precisa estar vazio e com as migrações da cópia |
 
 - **Quando copiar:** uma vez por semana e antes de cada migração.
 - **Onde guardar:** o arquivo cifrado vai também para uma nuvem pessoal, como o Google Drive. Uma cópia só no computador se perde junto com ele.
+- **Quantas guardar:** pelo menos as quatro últimas, no computador e na nuvem.
 - **Quando ensaiar:** a cada 3 meses e depois de mudar as tabelas.
 - **Senha da cópia:** 16 caracteres ou mais, em um gerenciador de senhas. **Sem ela, a cópia não abre, e ninguém consegue recuperá-la.**
 
@@ -51,12 +52,9 @@ api\.venv\Scripts\python.exe supabase\copia.py ensaiar backups\ARQUIVO.sigo
 
 ## 5. Recuperação de verdade
 
-1. Criar um projeto novo no Supabase, na região Ohio.
-2. Ligar a pasta a ele e aplicar as migrações, como em `migracoes.md`.
-3. Executar `copia.py restaurar ARQUIVO`.
-4. Executar `configurar_api.py --com-contas`, que cria outra senha e outra chave.
-5. Atualizar as variáveis no Render, `SUPABASE_URL` e `DB_USER` em `render.yaml`, e publicar o app com o novo endereço.
-6. Entrar com a conta. A senha de login continua a mesma.
+O passo a passo de cada situação está em `recuperacao.md`.
+
+A cópia guarda quais migrações o banco tinha. O ensaio monta o banco daquele dia, põe os dados e só então aplica as migrações mais novas. O comando `restaurar` exige que o destino tenha exatamente as migrações da cópia.
 
 Durante a carga, os gatilhos ficam desligados, porque recusariam o histórico de itens excluídos. Por isso, o script confere cada ligação entre tabelas por conta própria.
 
@@ -66,6 +64,8 @@ Durante a carga, os gatilhos ficam desligados, porque recusariam o histórico de
 - Senha errada, arquivo alterado em três pontos, cortado e de outro tipo: todos recusados.
 - Cópias adulteradas de propósito, com registros sem par, tabela faltando e coluna desconhecida: todas acusadas.
 - Restauração sobre um banco com dados: recusada.
+- Cópia feita antes de uma migração que cria tabela e transforma dados: volta, e a transformação alcança os dados dela.
+- 21 pessoas e cerca de 21 mil linhas.
 - Administrador sem superpoderes, como no Supabase, em um servidor imitado.
 
 Esses testes, menos o último, rodam no GitHub a cada mudança.

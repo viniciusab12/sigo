@@ -28,6 +28,7 @@ POS_API_URL="host=$PGHOST port=$PGPORT dbname=$BANCO user=pos_api password=$SENH
   "${PYTHON:-python3}" tests/conexao.py
 sql -f seed.sql
 sql -f tests/dados_ficticios.sql
+sql -f tests/massa.sql
 
 # O ensaio de restauração liga outro PostgreSQL, com os programas instalados neste computador.
 if [ -z "${SIGO_PG_DIR:-}" ]; then

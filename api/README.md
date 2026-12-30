@@ -15,6 +15,7 @@ Fica entre o app e o banco. Confere quem está pedindo e faz cada consulta em no
 | `app/core/errors.py` | Formato único de erro |
 | `app/core/request_log.py` | Uma linha de log por pedido, sem dados pessoais |
 | `app/modules/profile/` | Rota `GET /v1/profile` |
+| `scripts/measure_latency.py` | Mede a velocidade da API publicada, com poucos pedidos |
 | `tests/` | Testes, com a mesma divisão |
 
 ## Uso no Windows, dentro da pasta `api`

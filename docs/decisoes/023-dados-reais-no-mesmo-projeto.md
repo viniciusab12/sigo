@@ -43,4 +43,4 @@ O `sigo-dev` passa a ser o projeto de uso real, apesar do nome. Os testes que gr
 
 ## Quando rever
 
-Se surgir uma vaga gratuita ou se o app tiver outros usuários.
+Se surgir uma vaga gratuita ou se o app tiver outros usuários. As condições completas estão em `migracoes.md`, seção 2.

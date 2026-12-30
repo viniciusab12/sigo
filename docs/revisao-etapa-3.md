@@ -1,7 +1,7 @@
 # Revisão técnica da Etapa 3
 
 - Data: 29/12/2026
-- Estado: em andamento. Blocos 1 e 2 validados; bloco 3 implementado e testado localmente
+- Estado: em andamento. Blocos 1 a 3 validados; bloco 4 implementado e testado localmente
 - Base: commit `4656154`
 - Caminho no repositório: `docs/revisao-etapa-3.md`
 
@@ -13,13 +13,13 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 | 2 | Uma falha passageira tira a pessoa da conta | Médio | 2 | Publicado |
 | 3 | A checagem ao iniciar não via política aberta nem acesso dado a outro papel | Médio | 1 | Aplicado no Supabase e publicado |
 | 4 | Consultas sem limite de tempo | Médio | 1 | Aplicado no Supabase e publicado |
-| 5 | A política da página não é testada no GitHub, e o app pode ser publicado de código não aprovado | Médio | 3 | Implementado, testado localmente |
-| 6 | `config.jsonc` difere da configuração real do Supabase | Médio | 3 | Implementado, testado localmente |
-| 7 | Bibliotecas indiretas da API e `eas-cli` sem versão fixa | Médio | 3 | Implementado, testado localmente |
-| 8 | Uma cópia antiga não restaura depois de uma migração que cria tabela | Médio | 4 | Pendente |
+| 5 | A política da página não é testada no GitHub, e o app pode ser publicado de código não aprovado | Médio | 3 | Publicado |
+| 6 | `config.jsonc` difere da configuração real do Supabase | Médio | 3 | Publicado |
+| 7 | Bibliotecas indiretas da API e `eas-cli` sem versão fixa | Médio | 3 | Publicado |
+| 8 | Uma cópia antiga não restaura depois de uma migração que cria tabela | Médio | 4 | Implementado, testado localmente |
 | 9 | Na web, o texto não acompanha a fonte do aparelho, e a borda dos campos tem pouco contraste | Médio | 5 | Pendente |
 | 10 | Banco indisponível gera erro 500 genérico | Baixo | 2 | Publicado |
-| 11 | `configurar_api.py` apaga `ALLOWED_ORIGINS` | Baixo | 3 | Implementado, testado localmente |
+| 11 | `configurar_api.py` apaga `ALLOWED_ORIGINS` | Baixo | 3 | Publicado |
 | 12 | Documentos com situação desatualizada | Baixo | 6 | Pendente |
 
 ## Bloco 1: histórico, limites e checagem
@@ -87,7 +87,41 @@ A revisão partiu de um pedido externo e de experimentos em cópias descartávei
 - a troca de segredos, em banco temporário, apagava `ALLOWED_ORIGINS` antes e passou a manter.
 
 **Limitações:**
-- a configuração real do login só aparece no painel e é conferida à mão;
+- a configuração real do login só aparece no painel e é conferida à mão. Em 30/12/2026, o cadastro foi desligado e a senha mínima passou de 6 para 8;
 - o bloqueio da política no navegador foi testado na etapa 3 e não é repetido no GitHub. O que se repete é a montagem;
 - os arquivos `.txt` fixam a versão, sem conferir a soma de cada pacote;
 - `mobile/.env` e `mobile/.env.production` não ficam no repositório. São valores públicos, mas precisam ser refeitos em um computador novo. Entra no plano de recuperação do bloco 4.
+
+**Conferido no ambiente real, em 30/12/2026 (commit `f98b4dc`):** as verificações passaram no PR 7 e na `main`; a trava recusou publicar a partir de uma branch, no Windows; o Render publicou a API com as versões fixas.
+
+## Bloco 4: recuperação, migrações e medição
+
+**Problema:** a cópia guardava a lista de migrações, mas ninguém a usava. Depois de uma migração que criasse uma tabela, nenhuma cópia anterior voltaria: o script exigia tabelas idênticas. E, mesmo que voltasse, uma migração que transforma dados já teria rodado no banco vazio e não alcançaria os dados da cópia.
+
+**O que mudou:**
+- `copia.py ensaiar` monta o banco do dia da cópia, põe os dados e depois aplica as migrações mais novas;
+- `copia.py restaurar` só grava se o destino tiver exatamente as migrações da cópia, e diz quais sobram ou faltam;
+- `tests/massa.sql` cria 20 pessoas e cerca de 21 mil linhas e confere, em cada tabela, que cada uma vê exatamente as próprias linhas. A cópia é testada com esse volume;
+- `recuperacao.md` traz o plano para perda do computador, do banco, das credenciais, do arquivo de cópia e para migração incorreta;
+- `migracoes.md` ganhou um roteiro para copiar em cada migração e as condições para separar os ambientes;
+- `api/scripts/measure_latency.py` mede a API publicada com 50 pedidos por rota, espaçados.
+
+**Testes, em 30/12/2026:** o teste da cópia antiga falhou antes e passou depois. A suíte do banco passou em PostgreSQL 17.12, com o ensaio da cópia em 17.12 e em 16.16. Uma cópia feita com sete migrações, como a primeira cópia real, voltou em um projeto com oito. O script de medição foi testado com um servidor de mentira, com falha de conexão, erro 503 e senha errada.
+
+**Limitações:**
+- a restauração em um projeto novo do Supabase continua sem teste, por falta de vaga gratuita;
+- não há caminho testado para recuperar a senha da conta do SIGO. É a primeira tarefa da etapa 4;
+- a medição foi uma só, com um usuário, de uma rede doméstica e com o banco quase vazio. Ela não diz como a API se comporta com muitos dados ou com vários pedidos ao mesmo tempo.
+
+**Conferido com dados e serviços reais, em 30/12/2026:** a primeira cópia real, feita com sete migrações, voltou no Windows, com a oitava aplicada sobre os dados.
+
+**Velocidade da API publicada**, do computador do autor até Ohio, às 00h31, com a API acordada:
+
+| Rota | Metade dos pedidos até | 95% até | Pior | Falhas |
+|---|---|---|---|---|
+| `/health`, sem login nem banco | 166 ms | 261 ms | 605 ms | 0 de 50 |
+| `/v1/profile`, com login e banco | 184 ms | 342 ms | 744 ms | 0 de 50 |
+
+O requisito RNF-4 pede 95% das respostas em até 1 segundo. Ele foi atendido nas duas rotas que existem.
+
+A diferença entre as medianas é de 18 ms. Quase todo o tempo é a distância e a rede, e não o login nem o banco. Por isso, a etapa 4 deve preferir uma resposta que já traga a tela inteira a vários pedidos em sequência.

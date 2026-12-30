@@ -2,7 +2,7 @@
 
     criar                copia as contas e o esquema pos, cifra e confere o arquivo
     ensaiar ARQUIVO      restaura em um banco temporário deste computador e compara tudo
-    restaurar ARQUIVO    restaura no projeto ligado, que precisa estar vazio
+    restaurar ARQUIVO    restaura no projeto ligado, vazio e com as migrações do dia da cópia
 
 Uso, na pasta principal: api\\.venv\\Scripts\\python.exe supabase\\copia.py criar
 
@@ -35,6 +35,7 @@ from psycopg import sql
 
 AQUI = pathlib.Path(__file__).resolve().parent
 PASTA = AQUI.parent / "backups"  # ignorada pelo Git
+MIGRACOES = AQUI / "migrations"
 MARCA = b"SIGO-COPIA-1\n"
 MINIMO = 16
 
@@ -106,6 +107,13 @@ def tabelas_de_pos(c):
     return [r[0] for r in c.execute("select tablename from pg_tables where schemaname = 'pos' order by 1").fetchall()]
 
 
+def migracoes_aplicadas(c):
+    """Versões registradas pela ferramenta do Supabase. Um banco de teste não tem esse registro."""
+    if not c.execute("select to_regclass('supabase_migrations.schema_migrations')").fetchone()[0]:
+        return []
+    return [r[0] for r in c.execute("select version from supabase_migrations.schema_migrations order by 1").fetchall()]
+
+
 def le_banco(c):
     """Fotografia única: nada que mude durante a cópia deixa as tabelas em desacordo."""
     with c.transaction():
@@ -126,15 +134,12 @@ def le_banco(c):
                 "esquema": esquema, "nome": nome, "linhas": total, "dados": dados,
                 "colunas": [[n, "text" if enum else tipo] for n, tipo, enum in cols],
             })
-        migracoes = []
-        if c.execute("select to_regclass('supabase_migrations.schema_migrations')").fetchone()[0]:
-            linhas = c.execute("select version from supabase_migrations.schema_migrations order by 1").fetchall()
-            migracoes = [r[0] for r in linhas]
+        migracoes = migracoes_aplicadas(c)
     return {"criada_em": datetime.now(UTC).isoformat(timespec="seconds"), "migracoes": migracoes, "tabelas": tabelas}
 
 
 def mostra(copia):
-    print(f"Cópia de {copia['criada_em']}")
+    print(f"Cópia de {copia['criada_em']}, com {len(copia['migracoes'])} migrações")
     for t in copia["tabelas"]:
         print(f"  {t['esquema'] + '.' + t['nome']:<24}{t['linhas']:>7} linha(s)")
 
@@ -249,25 +254,54 @@ def banco_temporario():
             roda("pg_ctl", "-D", str(dados), "-m", "immediate", "-w", "stop")
 
 
-def prepara_ensaio(c, copia):
-    """Cria o que o Supabase já traz pronto e aplica as migrações do projeto."""
+def separa_migracoes(copia):
+    """Arquivos que o banco já tinha quando a cópia foi feita e arquivos criados depois."""
+    arquivos = sorted(MIGRACOES.glob("*.sql"))
+    if not copia["migracoes"]:  # banco de teste
+        return arquivos, []
+    versao = {a: a.name.split("_")[0] for a in arquivos}
+    faltam = sorted(set(copia["migracoes"]) - set(versao.values()))
+    if faltam:
+        raise Falha(f"A cópia é mais nova que esta pasta. Execute git pull. Faltam: {', '.join(faltam)}")
+    da_epoca = [a for a in arquivos if versao[a] in copia["migracoes"]]
+    return da_epoca, [a for a in arquivos if a not in da_epoca]
+
+
+def aplica(c, arquivos):
+    for arquivo in arquivos:
+        c.execute(arquivo.read_text(encoding="utf-8"))
+
+
+def restaura_no_tempo(c, copia):
+    """Monta o banco como era no dia da cópia, põe os dados e só então aplica as mudanças seguintes.
+
+    Assim, uma migração que transforma dados alcança também os que vieram da cópia.
+    """
+    da_epoca, seguintes = separa_migracoes(copia)
+    prepara_ensaio(c, copia, da_epoca)
+    print(f"ok  banco vazio criado com {len(da_epoca)} migrações")
+    grava_banco(c, copia)
+    print("ok  dados restaurados e iguais aos da cópia, valor por valor")
+    print("ok  ligações entre as tabelas conferidas")
+    if seguintes:
+        aplica(c, seguintes)
+        print(f"ok  {len(seguintes)} migração(ões) mais nova(s) que a cópia aplicada(s) sobre os dados")
+
+
+def prepara_ensaio(c, copia, arquivos):
+    """Cria o que o Supabase já traz pronto e aplica as migrações informadas."""
     c.execute((AQUI / "tests" / "apoio_local.sql").read_text(encoding="utf-8"))
     c.execute("drop table auth.users")
     for t in copia["tabelas"]:
         if t["esquema"] == "auth":
             campos = sql.SQL(", ").join(sql.SQL("{} {}").format(sql.Identifier(n), sql.SQL(tipo)) for n, tipo in t["colunas"])
             c.execute(sql.SQL("create table {} ({}, primary key (id))").format(sql.Identifier("auth", t["nome"]), campos))
-    for arquivo in sorted((AQUI / "migrations").glob("*.sql")):
-        c.execute(arquivo.read_text(encoding="utf-8"))
+    aplica(c, arquivos)
 
 
 def ensaia(copia):
     with banco_temporario() as local, psycopg.connect(**local["acesso"], autocommit=True) as c:
-        prepara_ensaio(c, copia)
-        print("ok  banco vazio criado com as migrações")
-        grava_banco(c, copia)
-        print("ok  dados restaurados e iguais aos da cópia, valor por valor")
-        print("ok  ligações entre as tabelas conferidas")
+        restaura_no_tempo(c, copia)
         for nome in ("isolamento", "falsificacao"):
             c.execute((AQUI / "tests" / f"{nome}.sql").read_text(encoding="utf-8"))
         print("ok  proteção entre usuários funcionando no banco restaurado")
@@ -321,10 +355,20 @@ def abre(caminho):
     return json.loads(decifra(caminho.read_bytes(), getpass.getpass("Senha da cópia: ")))
 
 
+def mesmas_migracoes(no_banco, na_copia):
+    """O destino precisa estar como o banco estava no dia da cópia. As mudanças seguintes entram depois."""
+    a_mais, a_menos = sorted(set(no_banco) - set(na_copia)), sorted(set(na_copia) - set(no_banco))
+    if a_mais:
+        raise Falha(f"O banco tem migrações mais novas que a cópia: {', '.join(a_mais)}. Veja docs/recuperacao.md, seção 4.")
+    if a_menos:
+        raise Falha(f"Faltam migrações no banco: {', '.join(a_menos)}. Execute supabase db push antes.")
+
+
 def restaura(caminho):
     copia = abre(caminho)
     mostra(copia)
     with conecta() as c:
+        mesmas_migracoes(migracoes_aplicadas(c), copia["migracoes"])
         if input("Digite RESTAURAR para gravar estes dados neste banco: ").strip() != "RESTAURAR":
             raise Falha("Nada foi alterado.")
         grava_banco(c, copia)

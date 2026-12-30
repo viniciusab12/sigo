@@ -1,6 +1,6 @@
 # Estado do projeto SIGO
 
-Última atualização: 29/12/2026
+Última atualização: 30/12/2026
 
 Este arquivo permite continuar o projeto em outra conversa. Atualize ao fim de cada sessão.
 
@@ -74,11 +74,11 @@ Relatório: `etapas/etapa-2.pdf`.
 | 3.7 Cópia de segurança | Concluída; primeira cópia real restaurada em ensaio |
 | 3.8 Relatório | Entregue; aguarda validação |
 
-Projeto no Supabase, usado também para os dados reais (decisão 023): organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. A organização `termo` pertence a outro trabalho e não deve ser alterada.
+Projeto no Supabase, usado também para os dados reais (decisão 023): organização `sigo-dev`, código `cmevccppeyufpaegojzs`, região Ohio, PostgreSQL 17.12, plano gratuito. Oito migrações aplicadas; a última foi `20261229230000_protect_history.sql`, em 29/12/2026. A organização `termo` pertence a outro trabalho e não deve ser alterada.
 
 ## Próximo passo
 
-Validar o relatório da etapa 3 e começar a etapa 4: agenda, tarefas e tela Hoje. Antes, definir as horas disponíveis por semana.
+Terminar a revisão técnica da etapa 3, em seis blocos, descrita em `revisao-etapa-3.md`. Depois, validar o relatório da etapa 3 e começar a etapa 4: agenda, tarefas e tela Hoje. Antes, definir as horas disponíveis por semana.
 
 ## Pendências
 

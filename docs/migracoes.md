@@ -1,8 +1,8 @@
 # Estratégia de migração e dados fictícios do SIGO
 
-- Versão: 1.2
-- Data: 29/12/2026
-- Estado: atualizado na etapa 3; primeira aplicação feita no projeto de desenvolvimento
+- Versão: 1.3
+- Data: 30/12/2026
+- Estado: em uso; oito migrações aplicadas
 - Caminho no repositório: `docs/migracoes.md`
 
 As migrações foram aplicadas no projeto de desenvolvimento em 29/12/2026. Os dados fictícios ainda não foram carregados nele. No Windows, os comandos começam com `npx.cmd`.
@@ -15,20 +15,48 @@ As migrações foram aplicadas no projeto de desenvolvimento em 29/12/2026. Os d
 4. Cada arquivo trata de um assunto.
 5. Uma tabela nova traz, no mesmo arquivo: RLS, política, privilégios, índices e gatilho de `updated_at`. No conjunto inicial, os privilégios e políticas ficaram no sétimo arquivo, porque nenhum dado existia entre um e outro.
 
-## 2. Caminho de uma mudança
+## 2. Roteiro de uma migração
 
-| Passo | Onde | O que acontece |
-|---|---|---|
-| 1 | Computador | Criar o arquivo com `npx.cmd supabase migration new nome_da_mudanca` |
-| 2 | Computador | Ver o que será aplicado no desenvolvimento: `npx.cmd supabase db push --remote --dry-run` |
-| 3 | Desenvolvimento | Aplicar com `npx.cmd supabase db push --remote` e conferir |
-| 4 | GitHub | Pull request; os testes rodam em um banco novo |
-| 5 | Computador | Fazer a cópia de segurança da produção |
-| 6 | Produção | Ligar a pasta ao projeto de produção com `supabase link` e ver o que será aplicado: `npx.cmd supabase db push --remote --dry-run` |
-| 7 | Produção | Aplicar: `npx.cmd supabase db push --remote`; depois, ligar a pasta de volta ao desenvolvimento |
-| 8 | Produção | Publicar a API; ela faz a checagem ao iniciar |
+Copie esta lista para a descrição do pull request e marque cada item. A ordem importa: há um só banco, e ele tem os dados reais (decisão 023).
 
-O banco é atualizado antes da API. Por isso, a mudança precisa funcionar também com a versão anterior da API, por alguns minutos.
+**Escrever**
+- [ ] Criar o arquivo: `npx.cmd supabase migration new nome_da_mudanca`
+- [ ] Ler o SQL procurando `drop`, `delete`, `truncate`, `update` sem filtro e mudança de tipo. Cada um precisa de justificativa
+- [ ] Tabela nova: RLS, política, privilégios, índices, gatilho de `updated_at` e dados em `tests/isolamento.sql` e `tests/massa.sql`
+- [ ] Escrever um teste que falha sem a migração
+
+**Testar em banco temporário**
+- [ ] Abrir o pull request e esperar as três verificações. O GitHub aplica tudo em um PostgreSQL novo, testa o isolamento e ensaia a restauração
+- [ ] Confirmar que a versão atual da API funciona com o banco novo, porque ele muda primeiro
+
+**Aplicar**
+- [ ] Copiar: `api\.venv\Scripts\python.exe supabase\copia.py criar`, e enviar o arquivo ao Drive
+- [ ] Simular: `npx.cmd supabase db push --remote --dry-run`. Conferir o código do projeto e a lista, que deve ter só o arquivo novo
+- [ ] Aplicar: `npx.cmd supabase db push --remote`. Se der erro, não repetir antes de entender
+
+**Conferir**
+- [ ] Ligar a API no computador e esperar `banco verificado: a API pode atender`
+- [ ] Conferir no SQL Editor, só com leitura, que a mudança existe
+- [ ] Contar as linhas das tabelas alteradas e comparar com o que a cópia mostrou
+- [ ] Se mudou permissão ou política: `supabase\checks\api_automatica.py`
+
+**Encerrar**
+- [ ] Integrar o pull request, ver a publicação no Render e abrir o app
+- [ ] Registrar em `estado.md` a data e o arquivo
+- [ ] Se mudou tabela: fazer outra cópia e ensaiá-la
+
+Se algo der errado, siga `recuperacao.md`, seção 5. Este roteiro foi usado pela primeira vez na migração `protect_history`, em 29/12/2026.
+
+### Quando separar os ambientes
+
+Hoje um só projeto atende desenvolvimento e uso real. A separação passa a ser necessária quando **qualquer** condição abaixo for verdadeira:
+
+- outra pessoa usar o app;
+- uma migração precisar alterar ou apagar dados que já existem;
+- a perda de 7 dias deixar de ser aceitável;
+- surgir uma vaga gratuita, porque o custo da separação deixaria de existir.
+
+A segunda condição pode ocorrer já na etapa 4 ou 5. Se não houver vaga, a migração é ensaiada com a cópia real: o comando `ensaiar` aplica as migrações mais novas sobre os dados da cópia.
 
 ## 3. Mudanças que podem quebrar o que está no ar
 
@@ -45,7 +73,7 @@ Tornar uma coluna obrigatória segue a mesma ideia: primeiro preencher os valore
 - Cada arquivo deve ser aplicado por inteiro ou não ser aplicado. Por isso, comandos que não funcionam dentro de uma transação, como `create index concurrently`, ficam sozinhos em um arquivo.
 - Se falhar antes de gravar, corrigir o arquivo, testar e repetir.
 - Se aplicou e o resultado está errado, criar uma migração de correção.
-- Se houve perda de dados, parar a API e seguir `docs/backup.md`.
+- Se houve perda de dados, seguir `docs/recuperacao.md`, seção 5.
 
 ## 5. Primeira aplicação no Supabase
 
