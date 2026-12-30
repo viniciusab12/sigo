@@ -76,8 +76,9 @@ select pg_temp.recusa('nota acima do valor', 'update pos.assessments set score =
 select pg_temp.recusa('tipo de avaliação inexistente', 'update pos.assessments set kind = ''quiz''', 'assessments_kind_valid');
 select pg_temp.recusa('falta sem horas', 'update pos.absences set class_hours = 0', 'absences_class_hours_positive');
 select pg_temp.recusa('tarefa depende de si mesma', 'update pos.task_dependencies set depends_on_id = task_id', 'task_dependencies_not_self');
-select pg_temp.recusa('bloco sem atividade', 'update pos.planned_blocks set task_id = null, assessment_id = null', 'planned_blocks_one_activity');
-select pg_temp.recusa('bloco com duas atividades', 'update pos.planned_blocks set task_id = ''00000000-0000-0000-0005-000000000001'', assessment_id = ''00000000-0000-0000-0004-000000000001''', 'planned_blocks_one_activity');
+select pg_temp.recusa('bloco sem atividade', 'insert into pos.planned_blocks (user_id) values (''00000000-0000-0000-0000-00000000000a'')', 'planned_blocks_one_activity');
+select pg_temp.recusa('bloco com duas atividades', 'insert into pos.planned_blocks (user_id, task_id, assessment_id) values (''00000000-0000-0000-0000-00000000000a'', ''00000000-0000-0000-0005-000000000001'', ''00000000-0000-0000-0004-000000000001'')', 'planned_blocks_one_activity');
+select pg_temp.recusa('esvaziar a atividade de um bloco', 'update pos.planned_blocks set task_id = null, assessment_id = null', 'planned_blocks_activity_fixed');
 select pg_temp.recusa('evento com fim igual ao início', 'update pos.events set ends_at = starts_at', 'events_period');
 select pg_temp.recusa('semanal sem dias', 'update pos.events set recurrence_days = null where recurrence = ''weekly''', 'events_days_when_weekly');
 select pg_temp.recusa('lista de dias vazia', 'update pos.events set recurrence_days = ''{}'' where recurrence = ''weekly''', 'events_days_valid');

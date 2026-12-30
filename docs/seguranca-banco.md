@@ -83,6 +83,8 @@ Antes de aceitar requisições, a API consulta o próprio papel e **se recusa a 
 - ele for superusuário ou tiver `BYPASSRLS`;
 - ele for dono de alguma tabela de `pos` ou membro do papel que é dono;
 - existir tabela em `pos` sem RLS ligado;
+- alguma tabela não tiver exatamente uma política permissiva, ou se ela não for a comparação com o usuário assinado;
+- algum papel além do dono e de `pos_user` tiver acesso ao esquema ou às tabelas;
 - o papel herdar privilégios ou o esquema `pos` estiver vazio;
 - `pos_api` ou `pos_user` tiver acesso ao esquema das chaves.
 

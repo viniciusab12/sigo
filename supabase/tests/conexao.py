@@ -185,6 +185,33 @@ try:
     n = admin.execute("select count(*) from pos.events where user_id = %s", [A]).fetchone()[0]
     confere("8 aprovações simultâneas criam 1 evento", sorted(map(str, r)) == ["executada"] + ["repetida"] * 7 and n == 1)
 
+    # Incluir um item enquanto a proposta é executada, nas duas ordens: nunca sobra item em proposta decidida
+    for primeiro in ("decide", "inclui"):
+        with transacao(api, A):
+            p2 = api.execute(
+                "insert into pos.proposals (user_id, window_start, window_end) values (%s, now(), now() + interval '7 days') returning id", [A]
+            ).fetchone()[0]
+
+        def corrida(c, acao, p2=p2, primeiro=primeiro):
+            time.sleep(0 if acao == primeiro else 0.15)
+            try:
+                with transacao(c, A):
+                    if acao == "decide":
+                        c.execute("select 1 from pos.proposals where id = %s for update", [p2])
+                        vistos = c.execute("select count(*) from pos.proposal_items where proposal_id = %s", [p2]).fetchone()[0]
+                        c.execute("update pos.proposals set status = 'executed', resolved_at = now() where id = %s", [p2])
+                    else:
+                        c.execute("insert into pos.proposal_items (user_id, proposal_id, title, starts_at, ends_at) "
+                                  "values (%s, %s, 'x', now(), now() + interval '1 hour')", [A, p2])
+                        vistos = "incluiu"
+                    time.sleep(0.4)
+                return vistos
+            except psycopg.errors.CheckViolation:
+                return "recusado"
+
+        r = em_paralelo(corrida, ["decide", "inclui"])
+        confere(f"decidir e incluir item ao mesmo tempo ({primeiro} primeiro)", r == ([0, "recusado"] if primeiro == "decide" else [1, "incluiu"]))
+
     # Falha no meio: nada fica gravado
     def aprova_com_falha():
         with transacao(api, B):
@@ -276,7 +303,29 @@ try:
     admin.execute("create table pos.sem_protecao (id int)")
     problemas = api.execute(CHECAGEM).fetchall()
     admin.execute("drop table pos.sem_protecao")
-    confere("checagem acusa tabela sem RLS", problemas == [("a tabela sem_protecao está sem RLS",)])
+    confere("checagem acusa tabela sem RLS", ("a tabela sem_protecao está sem RLS",) in problemas)
+
+    certa = "(user_id = (select pos.current_user_id()))"
+    for nome, estraga, conserta, trecho in (
+        ("política permissiva a mais", "create policy x on pos.goals for select to pos_user using (true)", "drop policy x on pos.goals", "tem 2 políticas"),
+        ("política com 'ou'", "alter policy owner_only on pos.goals using (user_id = (select pos.current_user_id()) or true)", f"alter policy owner_only on pos.goals using {certa}", "não limita"),
+        ("gravação sem limite", "alter policy owner_only on pos.goals with check (true)", f"alter policy owner_only on pos.goals with check {certa}", "não limita"),
+        ("política para todos os papéis", "alter policy owner_only on pos.goals to public", "alter policy owner_only on pos.goals to pos_user", "não limita"),
+        ("acesso dado ao papel do Supabase", "grant select on pos.tasks to authenticated", "revoke all on pos.tasks from authenticated", "authenticated"),
+        ("esquema aberto ao papel do Supabase", "grant usage on schema pos to authenticated", "revoke all on schema pos from authenticated", "authenticated"),
+        ("acesso dado a todos", "grant select on pos.tasks to public", "revoke all on pos.tasks from public", "público"),
+    ):
+        admin.execute(estraga)
+        problemas = [p[0] for p in api.execute(CHECAGEM).fetchall()]
+        admin.execute(conserta)
+        confere(f"checagem acusa {nome}", any(trecho in p for p in problemas))
+    confere("depois das sabotagens, a checagem volta a aprovar", api.execute(CHECAGEM).fetchall() == [])
+
+    # Limites de tempo da conexão da API
+    limites = [api.execute(f"show {n}").fetchone()[0] for n in ("statement_timeout", "lock_timeout", "idle_in_transaction_session_timeout")]
+    confere("a conexão da API tem limites de tempo", limites == ["10s", "5s", "30s"])
+    with psycopg.connect(API, autocommit=True, options="-c statement_timeout=200") as curta:
+        recusa("consulta longa é interrompida", psycopg.errors.QueryCanceled, lambda: curta.execute("select pg_sleep(2)"))
     print("Todos os testes de conexão passaram")
 finally:
     admin.execute("delete from auth.users where id in (%s, %s)", [A, B])

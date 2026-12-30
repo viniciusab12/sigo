@@ -20,6 +20,7 @@ echo "Migrações aplicadas: $(ls migrations/*.sql | wc -l)"
 
 sql -f tests/estrutura.sql | grep -v '^$'
 sql -f tests/isolamento.sql | grep -v '^$'
+sql -f tests/historico.sql | grep Todos
 sql -f tests/falsificacao.sql | grep Todos
 sql -c "alter role pos_api password '$SENHA'"
 POS_ADMIN_URL="host=$PGHOST port=$PGPORT dbname=$BANCO user=$PGUSER password=${PGPASSWORD:-}" \
